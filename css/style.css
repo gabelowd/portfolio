@@ -1,0 +1,255 @@
+/* =========================================================================
+   DESIGN TOKENS — WARM PAPER, SLATE BLUE & BLOOD CRIMSON (60-30-10)
+   ========================================================================= */
+:root {
+  --bg: #F4F1EA;
+  --bg-panel: #FAF8F3;
+  --ink: #1A1918;
+  --muted: #62605B;
+  --border: rgba(26, 25, 24, 0.14);
+  --accent: #A82026;
+  --accent-soft: rgba(168, 32, 38, 0.055);
+  --progress-red: #C81D25;
+  --slate: #23486A;
+  --slate-soft: rgba(35, 72, 106, 0.06);
+  --header-bg: rgba(244, 241, 234, 0.92);
+  --header-h: 76px;
+}
+
+@media (min-width: 1024px) {
+  :root {
+    --header-h: 45px;
+  }
+}
+
+html.dark {
+  --bg: #151618;
+  --bg-panel: #1B1D20;
+  --ink: #E6E4DF;
+  --muted: #8E9094;
+  --border: rgba(230, 228, 223, 0.13);
+  --accent: #D63B42;
+  --accent-soft: rgba(214, 59, 66, 0.08);
+  --progress-red: #E63940;
+  --slate: #7FA6C9;
+  --slate-soft: rgba(127, 166, 201, 0.09);
+  --header-bg: rgba(21, 22, 24, 0.92);
+}
+
+html {
+  margin: 0;
+  padding: 0;
+  background-color: var(--bg);
+  color: var(--ink);
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: clip;
+  scroll-padding-top: calc(var(--header-h) + 16px);
+  transition: background-color 0.35s ease, color 0.35s ease;
+}
+
+body {
+  margin: 0;
+  padding: var(--header-h) 0 0 0;
+  background-color: var(--bg);
+  color: var(--ink);
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  transition: background-color 0.35s ease, color 0.35s ease;
+}
+
+.font-display {
+  font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+}
+
+.font-mono-tech {
+  font-family: 'JetBrains Mono', monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+#inkCanvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 5;
+}
+
+#swissGridCanvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.sticky-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 40;
+  background-color: var(--header-bg);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--border);
+  transition: background-color 0.35s ease, border-color 0.35s ease;
+}
+
+#scrollProgressTrack {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 45;
+  height: 4px;
+  background-color: rgba(200, 29, 37, 0.14);
+  pointer-events: none;
+  overflow: hidden;
+}
+
+#scrollProgressBar {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, #A82026 0%, #E63940 100%);
+  box-shadow: 0 0 10px rgba(230, 57, 64, 0.6);
+  will-change: width;
+}
+
+.text-ink {
+  color: var(--ink);
+  transition: color 0.35s ease;
+}
+
+.text-muted {
+  color: var(--muted);
+  transition: color 0.35s ease;
+}
+
+.hairline-t {
+  border-top: 1px solid var(--border);
+}
+
+.hairline-b {
+  border-bottom: 1px solid var(--border);
+}
+
+.hairline-all {
+  border: 1px solid var(--border);
+}
+
+.divide-hairline > * + * {
+  border-top: 1px solid var(--border);
+}
+
+.text-crimson {
+  color: var(--accent);
+  transition: color 0.35s ease;
+}
+
+.text-slate-accent {
+  color: var(--slate);
+  transition: color 0.35s ease;
+}
+
+.bg-crimson {
+  background-color: var(--accent);
+}
+
+/* Scroll-Triggered Editorial Reveal */
+.reveal-block {
+  opacity: 0;
+  transform: translateY(22px);
+  transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1), transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.reveal-block.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Case Study Row Hover */
+.case-row {
+  transition: background-color 0.22s ease, padding-left 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+}
+@media (hover: hover) {
+  .case-row:hover {
+    background-color: var(--accent-soft);
+    padding-left: 12px;
+  }
+}
+
+/* Slide-Over Drawer */
+.drawer-panel {
+  background-color: var(--bg-panel);
+  border-left: 1px solid var(--border);
+}
+
+/* Minimal Scrollbar */
+::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--accent);
+}
+
+@keyframes statusPulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.3; }
+}
+.status-dot {
+  animation: statusPulse 3.2s infinite ease-in-out;
+}
+
+@keyframes floatDown {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(5px); }
+}
+.float-down {
+  animation: floatDown 2s infinite ease-in-out;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* =========================================================================
+   PRINT STYLESHEET — CLEAN ATS-FRIENDLY PDF RESUME EXPORT
+   ========================================================================= */
+@media print {
+  body {
+    background: #FFFFFF !important;
+    color: #111111 !important;
+    padding: 0 !important;
+  }
+  #inkCanvas, #swissGridCanvas, #topUtilityBar, #tearHeroSection, #editorialMain, #drawerBackdrop, #projectDrawer, #toastNotification {
+    display: none !important;
+  }
+  #atsPrintSheet {
+    display: block !important;
+  }
+}
+
+.skip-link { position: fixed; left: 8px; top: -60px; z-index: 60; padding: 8px 12px; background: var(--ink); color: var(--bg); font-size: 12px; }
+.skip-link:focus { top: 8px; }
+:focus-visible { outline: 2px solid var(--progress-red); outline-offset: 2px; }
+
+@media (prefers-reduced-motion: reduce) {
+  html, html.scroll-smooth { scroll-behavior: auto; }
+  .reveal-block { opacity: 1; transform: none; transition: none; }
+  .status-dot, .float-down { animation: none; }
+}
+@media print { .skip-link { display: none !important; } }

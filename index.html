@@ -4,283 +4,38 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Gabriel Martins — Desenvolvimento de Sistemas, Dados & Automação</title>
-  <meta name="description" content="Portfólio técnico de Gabriel Martins — Estudante de Análise e Desenvolvimento de Sistemas (início em 2026) com 4 anos de experiência em dados, crédito, SQL, Python, JavaScript e automação." />
+  <meta name="description" content="Portfólio técnico de Gabriel Martins — Estudante de Análise e Desenvolvimento de Sistemas (início em 2026) com 4 anos de experiência no setor financeiro em dados, crédito, implantação de sistemas e automação." />
 
   <!-- Open Graph / Social Sharing Metadata -->
   <meta property="og:type" content="website" />
   <meta property="og:title" content="Gabriel Martins — Desenvolvimento de Sistemas, Dados & Automação" />
   <meta property="og:description" content="4 anos de experiência em operações financeiras, SQL, Python, Power BI e automação com IA. Disponível para Estágio em TI." />
   <meta property="og:locale" content="pt_BR" />
+  <meta property="og:url" content="https://gabelowd.github.io/portfolio/" />
+  <meta property="og:image" content="https://gabelowd.github.io/portfolio/assets/og-image.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="canonical" href="https://gabelowd.github.io/portfolio/" />
 
   <!-- Authorial GM SVG Favicon -->
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%23191817'/%3E%3Crect x='4' y='4' width='56' height='56' rx='7' fill='none' stroke='%23A82026' stroke-width='2.5'/%3E%3Ctext x='32' y='41' text-anchor='middle' font-family='sans-serif' font-weight='700' font-size='25' fill='%23FAF8F3'%3EGM%3C/text%3E%3C/svg%3E" />
 
-  <!-- Tailwind CSS -->
-  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    // Aplica o tema salvo antes de desenhar a página, para não piscar
+    try {
+      var t = localStorage.getItem('theme');
+      if (t === 'dark' || (!t && matchMedia('(prefers-color-scheme: dark)').matches)) document.documentElement.classList.add('dark');
+    } catch (e) {}
+  </script>
 
-  <!-- Google Fonts: Syne, Plus Jakarta Sans, Inter & JetBrains Mono -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@300;400;500;600&family=Syne:wght@500;600;700&display=swap" rel="stylesheet">
-
-  <style>
-    /* =========================================================================
-       DESIGN TOKENS — WARM PAPER, SLATE BLUE & BLOOD CRIMSON (60-30-10)
-       ========================================================================= */
-    :root {
-      --bg: #F4F1EA;
-      --bg-panel: #FAF8F3;
-      --ink: #1A1918;
-      --muted: #62605B;
-      --border: rgba(26, 25, 24, 0.14);
-      --accent: #A82026;
-      --accent-soft: rgba(168, 32, 38, 0.055);
-      --progress-red: #C81D25;
-      --slate: #23486A;
-      --slate-soft: rgba(35, 72, 106, 0.06);
-      --header-bg: rgba(244, 241, 234, 0.92);
-      --header-h: 76px;
-    }
-
-    @media (min-width: 768px) {
-      :root {
-        --header-h: 45px;
-      }
-    }
-
-    html.dark {
-      --bg: #151618;
-      --bg-panel: #1B1D20;
-      --ink: #E6E4DF;
-      --muted: #8E9094;
-      --border: rgba(230, 228, 223, 0.13);
-      --accent: #D63B42;
-      --accent-soft: rgba(214, 59, 66, 0.08);
-      --progress-red: #E63940;
-      --slate: #7FA6C9;
-      --slate-soft: rgba(127, 166, 201, 0.09);
-      --header-bg: rgba(21, 22, 24, 0.92);
-    }
-
-    html {
-      margin: 0;
-      padding: 0;
-      background-color: var(--bg);
-      color: var(--ink);
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-      -webkit-font-smoothing: antialiased;
-      -moz-osx-font-smoothing: grayscale;
-      overflow-x: clip;
-      scroll-padding-top: calc(var(--header-h) + 16px);
-      transition: background-color 0.35s ease, color 0.35s ease;
-    }
-
-    body {
-      margin: 0;
-      padding: var(--header-h) 0 0 0;
-      background-color: var(--bg);
-      color: var(--ink);
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-      transition: background-color 0.35s ease, color 0.35s ease;
-    }
-
-    .font-display {
-      font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
-    }
-
-    .font-mono-tech {
-      font-family: 'JetBrains Mono', monospace;
-      font-variant-numeric: tabular-nums;
-    }
-
-    #inkCanvas {
-      position: fixed;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      pointer-events: none;
-      z-index: 5;
-    }
-
-    #swissGridCanvas {
-      position: fixed;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      pointer-events: none;
-      z-index: 1;
-    }
-
-    .sticky-header {
-      position: fixed;
-      top: 0;
-      left: 0;
-      right: 0;
-      z-index: 40;
-      background-color: var(--header-bg);
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
-      border-bottom: 1px solid var(--border);
-      transition: background-color 0.35s ease, border-color 0.35s ease;
-    }
-
-    #scrollProgressTrack {
-      position: absolute;
-      left: 0;
-      right: 0;
-      bottom: 0;
-      z-index: 45;
-      height: 4px;
-      background-color: rgba(200, 29, 37, 0.14);
-      pointer-events: none;
-      overflow: hidden;
-    }
-
-    #scrollProgressBar {
-      height: 100%;
-      width: 0%;
-      background: linear-gradient(90deg, #A82026 0%, #E63940 100%);
-      box-shadow: 0 0 10px rgba(230, 57, 64, 0.6);
-      will-change: width;
-    }
-
-    .text-ink {
-      color: var(--ink);
-      transition: color 0.35s ease;
-    }
-
-    .text-muted {
-      color: var(--muted);
-      transition: color 0.35s ease;
-    }
-
-    .hairline-t {
-      border-top: 1px solid var(--border);
-    }
-
-    .hairline-b {
-      border-bottom: 1px solid var(--border);
-    }
-
-    .hairline-all {
-      border: 1px solid var(--border);
-    }
-
-    .divide-hairline > * + * {
-      border-top: 1px solid var(--border);
-    }
-
-    .text-crimson {
-      color: var(--accent);
-      transition: color 0.35s ease;
-    }
-
-    .text-slate-accent {
-      color: var(--slate);
-      transition: color 0.35s ease;
-    }
-
-    .bg-crimson {
-      background-color: var(--accent);
-    }
-
-    /* Scroll-Triggered Editorial Reveal */
-    .reveal-block {
-      opacity: 0;
-      transform: translateY(22px);
-      transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1), transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
-    }
-
-    .reveal-block.is-visible {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
-    /* Case Study Row Hover */
-    .case-row {
-      transition: background-color 0.22s ease, padding-left 0.28s cubic-bezier(0.16, 1, 0.3, 1);
-    }
-    @media (hover: hover) {
-      .case-row:hover {
-        background-color: var(--accent-soft);
-        padding-left: 12px;
-      }
-    }
-
-    /* Slide-Over Drawer */
-    .drawer-panel {
-      background-color: var(--bg-panel);
-      border-left: 1px solid var(--border);
-    }
-
-    /* Minimal Scrollbar */
-    ::-webkit-scrollbar {
-      width: 5px;
-      height: 5px;
-    }
-    ::-webkit-scrollbar-track {
-      background: transparent;
-    }
-    ::-webkit-scrollbar-thumb {
-      background: var(--border);
-    }
-    ::-webkit-scrollbar-thumb:hover {
-      background: var(--accent);
-    }
-
-    @keyframes statusPulse {
-      0%, 100% { opacity: 1; }
-      50% { opacity: 0.3; }
-    }
-    .status-dot {
-      animation: statusPulse 3.2s infinite ease-in-out;
-    }
-
-    @keyframes floatDown {
-      0%, 100% { transform: translateY(0); }
-      50% { transform: translateY(5px); }
-    }
-    .float-down {
-      animation: floatDown 2s infinite ease-in-out;
-    }
-
-    .no-scrollbar::-webkit-scrollbar {
-      display: none;
-    }
-    .no-scrollbar {
-      -ms-overflow-style: none;
-      scrollbar-width: none;
-    }
-
-    /* Subtle Silkscreen Micro-Cutout Halo on Main Headings & Body Copy */
-    #editorialMain h2,
-    #editorialMain h3,
-    #editorialMain p,
-    #editorialMain li {
-      paint-order: stroke fill;
-      -webkit-text-stroke: 0.75px var(--bg);
-      stroke-linejoin: round;
-    }
-
-    /* =========================================================================
-       PRINT STYLESHEET — CLEAN ATS-FRIENDLY PDF RESUME EXPORT
-       ========================================================================= */
-    @media print {
-      body {
-        background: #FFFFFF !important;
-        color: #111111 !important;
-        padding: 0 !important;
-      }
-      #inkCanvas, #swissGridCanvas, #topUtilityBar, #tearHeroSection, #editorialMain, #drawerBackdrop, #projectDrawer, #toastNotification {
-        display: none !important;
-      }
-      #atsPrintSheet {
-        display: block !important;
-      }
-    }
-  </style>
+  <link rel="stylesheet" href="css/fonts.css" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/tailwind.css" />
+  <noscript><style>.reveal-block { opacity: 1; transform: none; }</style></noscript>
 </head>
 <body>
+  <a class="skip-link" href="#sec-overview">Pular para o conteúdo</a>
 
   <!-- WebGL Navier-Stokes Ink-in-Water Simulation + Swiss Grid Overlay -->
   <canvas id="inkCanvas" aria-hidden="true"></canvas>
@@ -292,7 +47,9 @@
   <header id="topUtilityBar" class="sticky-header">
     <div class="max-w-6xl mx-auto px-4 sm:px-8 py-3 flex items-center justify-between gap-3 text-xs">
       <!-- Left Scroll Spy Links (Desktop) -->
-      <nav aria-label="Navegação por seções" class="hidden md:flex items-center gap-6">
+      <a href="#tearHeroSection" class="font-display font-semibold text-sm text-ink whitespace-nowrap">Gabriel Martins</a>
+
+      <nav aria-label="Navegação por seções" class="hidden lg:flex items-center gap-5">
         <a href="#sec-overview" data-scroll-nav="sec-overview" class="scroll-nav-link text-muted hover:text-ink transition-colors">
           <span class="font-mono-tech text-[11px] text-slate-accent mr-1">00</span>Visão Geral
         </a>
@@ -311,18 +68,18 @@
       </nav>
 
       <!-- Right Actions -->
-      <div class="flex items-center gap-3 sm:gap-4 ml-auto md:ml-0">
+      <div class="flex items-center gap-3 sm:gap-4">
         <button
           onclick="resetPaperTear()"
           title="Voltar ao topo e refazer o efeito de rasgar"
-          class="text-muted hover:text-ink transition-colors cursor-pointer"
+          class="hidden sm:inline text-muted hover:text-ink transition-colors cursor-pointer"
         >
           ↻ Rasgar Capa
         </button>
 
-        <button onclick="exportAtsPdf()" class="text-crimson hover:opacity-80 transition-opacity cursor-pointer font-medium">
+        <a href="assets/Gabriel-Martins-CV.pdf" download class="text-crimson hover:opacity-80 transition-opacity font-medium whitespace-nowrap">
           CV (PDF) ↓
-        </button>
+        </a>
 
         <span class="h-3 w-[1px]" style="background-color: var(--border);"></span>
 
@@ -330,7 +87,7 @@
         <div class="flex items-center gap-1.5" role="group" aria-label="Alternar tema">
           <button
             id="btnLight"
-            onclick="setTheme('light')"
+            onclick="setTheme('light', true)"
             class="cursor-pointer transition-colors font-medium text-ink"
           >
             Claro
@@ -338,7 +95,7 @@
           <span class="text-muted">/</span>
           <button
             id="btnDark"
-            onclick="setTheme('dark')"
+            onclick="setTheme('dark', true)"
             class="cursor-pointer transition-colors text-muted hover:text-ink"
           >
             Escuro
@@ -348,7 +105,7 @@
     </div>
 
     <!-- Mobile Horizontal Quick-Jump Strip -->
-    <nav aria-label="Navegação mobile" class="md:hidden hairline-t px-4 py-2 flex items-center gap-4 overflow-x-auto no-scrollbar text-[11px]">
+    <nav aria-label="Navegação mobile" class="lg:hidden hairline-t px-4 py-2 flex items-center gap-4 overflow-x-auto no-scrollbar text-[11px]">
       <a href="#sec-overview" data-scroll-nav="sec-overview" class="scroll-nav-link text-muted shrink-0">00 Visão Geral</a>
       <a href="#sec-cases" data-scroll-nav="sec-cases" class="scroll-nav-link text-muted shrink-0">01 Cases</a>
       <a href="#sec-experience" data-scroll-nav="sec-experience" class="scroll-nav-link text-muted shrink-0">02 Trajetória</a>
@@ -367,12 +124,27 @@
        ========================================================================= -->
   <section id="tearHeroSection" style="height: calc(100dvh - var(--header-h));" class="relative z-20 w-full min-h-[500px] select-none overflow-hidden hairline-b">
     <!-- Interactive Torn-Paper Canvas -->
-    <canvas id="tearHeroCanvas" class="w-full h-full block cursor-crosshair touch-pan-y"></canvas>
+    <canvas id="tearHeroCanvas" aria-hidden="true" class="w-full h-full block cursor-crosshair touch-pan-y"></canvas>
+
+    <!-- Capa: nome e atalhos visíveis antes de rasgar -->
+    <div id="heroCover" class="absolute inset-0 pointer-events-none text-center" style="color: #F4F1EA;">
+      <div class="absolute inset-x-0 px-4" style="top: 9%;">
+        <p class="font-mono-tech text-[11px] uppercase tracking-[0.18em] opacity-70">Portfólio</p>
+        <h1 class="font-semibold text-4xl sm:text-6xl mt-3" style="font-family: 'Syne', sans-serif;">Gabriel Martins</h1>
+        <p class="text-sm sm:text-lg mt-3 opacity-90">Desenvolvimento de Sistemas, Dados &amp; Automação</p>
+        <p class="text-xs sm:text-sm mt-1 opacity-70">Em busca de estágio em tecnologia</p>
+      </div>
+      <div class="absolute inset-x-0 px-4 flex flex-wrap justify-center gap-3 text-xs" style="top: 66%;">
+        <a href="#sec-cases" class="pointer-events-auto px-5 py-2.5 font-medium" style="background-color: #A82026; color: #FAF8F3;">Ver projetos</a>
+        <a href="assets/Gabriel-Martins-CV.pdf" download class="pointer-events-auto px-5 py-2.5" style="border: 1px solid rgba(244,241,234,0.45);">Baixar CV (PDF)</a>
+        <p class="sm:hidden w-full text-[11px] opacity-60">Toque no papel para rasgar</p>
+      </div>
+    </div>
 
     <!-- Bottom Helper Overlay inside Hero -->
     <div class="absolute bottom-5 inset-x-0 px-4 sm:px-10 flex flex-wrap items-center justify-between gap-2 text-xs pointer-events-none">
       <div class="flex flex-wrap items-center gap-2 pointer-events-auto">
-        <span id="tearProgressLabel" class="px-3 py-1.5 tracking-wide uppercase text-[11px]" style="background-color: rgba(20, 20, 19, 0.82); color: #E6E3DC; border: 1px solid rgba(255,255,255,0.12);">
+        <span id="tearProgressLabel" class="hidden sm:inline-block px-3 py-1.5 tracking-wide uppercase text-[11px]" style="background-color: rgba(20, 20, 19, 0.82); color: #E6E3DC; border: 1px solid rgba(255,255,255,0.12);">
           Passe o cursor ou deslize para rasgar o papel
         </span>
         <button
@@ -382,7 +154,7 @@
           class="px-2.5 py-1.5 text-[11px] tracking-wide cursor-pointer transition-opacity hover:opacity-90"
           style="background-color: rgba(20, 20, 19, 0.82); color: #E6E3DC; border: 1px solid rgba(255,255,255,0.12);"
         >
-          Som: Ativo
+          Som: Mudo
         </button>
       </div>
 
@@ -421,7 +193,7 @@
         </h2>
 
         <p class="text-sm sm:text-base text-muted leading-relaxed mt-6 max-w-2xl">
-          Estudante de <strong class="font-medium text-ink">Análise e Desenvolvimento de Sistemas</strong> (início em 2026) com <strong class="font-medium text-ink">4 anos de experiência corporativa</strong> em dados, crédito e implantação de sistemas financeiros. Combino base sólida em <strong class="font-medium text-ink">JavaScript, SQL e Python</strong> com histórico comprovado automatizando processos e reduzindo prazos operacionais.
+          Estudante de <strong class="font-medium text-ink">Análise e Desenvolvimento de Sistemas</strong> (início em 2026) com <strong class="font-medium text-ink">4 anos de experiência corporativa</strong> em dados, crédito e implantação de sistemas financeiros. Tenho base em <strong class="font-medium text-ink">JavaScript, SQL e Python</strong> e experiência prática automatizando processos e reduzindo prazos operacionais.
         </p>
 
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-6 mt-9 pt-7 hairline-t">
@@ -431,9 +203,9 @@
             <span class="text-xs text-muted mt-1 block leading-relaxed">POO, Algoritmos, Modelagem Relacional & Power BI.</span>
           </div>
           <div>
-            <span class="font-mono-tech text-[11px] uppercase tracking-wider text-crimson font-medium block">Impacto Comprovado</span>
+            <span class="font-mono-tech text-[11px] uppercase tracking-wider text-crimson font-medium block">Impacto em Operações</span>
             <span class="font-display text-sm font-medium text-ink mt-1 block">−30% em prazos operacionais</span>
-            <span class="text-xs text-muted mt-1 block leading-relaxed">Automação de indicadores e projeto piloto de IA.</span>
+            <span class="text-xs text-muted mt-1 block leading-relaxed">Automação de indicadores e projeto de IA em operação.</span>
           </div>
           <div>
             <span class="font-mono-tech text-[11px] uppercase tracking-wider text-slate-accent font-medium block">Comunicação Global</span>
@@ -443,12 +215,12 @@
         </div>
 
         <div class="mt-9 flex flex-wrap items-center gap-3 text-xs">
-          <a href="#sec-cases" class="no-halo px-5 py-2.5 font-medium tracking-wide hover:opacity-90 transition-opacity" style="background-color: var(--accent); color: #FAF8F3;">
+          <a href="#sec-cases" class="px-5 py-2.5 font-medium tracking-wide hover:opacity-90 transition-opacity" style="background-color: var(--accent); color: #FAF8F3;">
             Explorar Cases & Projetos ↓
           </a>
-          <button onclick="exportAtsPdf()" class="px-5 py-2.5 hairline-all text-ink hover:text-crimson transition-colors cursor-pointer">
+          <a href="assets/Gabriel-Martins-CV.pdf" download class="px-5 py-2.5 hairline-all text-ink hover:text-crimson transition-colors">
             Baixar CV (PDF) ↓
-          </button>
+          </a>
           <button onclick="copyEmail()" class="px-3 py-2.5 text-muted hover:text-ink transition-colors cursor-pointer">
             gmr9904@gmail.com (copiar)
           </button>
@@ -505,7 +277,7 @@
               <h3 class="font-display text-lg sm:text-xl font-medium text-ink">
                 Analista de Implantação Jr.
               </h3>
-              <span class="font-mono-tech text-xs text-crimson font-medium">2024 – Atual</span>
+              <span class="font-mono-tech text-xs text-crimson font-medium">2024 – 2026</span>
             </div>
             <p class="text-xs text-slate-accent mt-1">
               Afinz • Produtos Financeiros, Crédito & B2B / B2B2C
@@ -514,7 +286,7 @@
               <li>• Coleta, tratamento e análise de dados de produtos de crédito para suporte direto à tomada de decisão.</li>
               <li>• Desenvolvimento de dashboards em <strong class="font-medium text-ink">Power BI</strong> substituindo relatórios manuais e reduzindo prazos operacionais em até <strong class="font-medium text-ink">30%</strong>.</li>
               <li>• Mapeamento de fluxos de sistema, homologação de regras de negócio e interface entre equipes de tecnologia, produto e operação.</li>
-              <li>• Idealização e execução de treinamento em vídeo com <strong class="font-medium text-ink">IA generativa (HeyGen)</strong> e fluxo conversacional automatizado via <strong class="font-medium text-ink">Trello + WhatsApp</strong> para onboarding de parceiros (2025 – Atual).</li>
+              <li>• Idealização e execução de treinamento em vídeo com <strong class="font-medium text-ink">IA generativa (HeyGen)</strong> e fluxo conversacional automatizado via <strong class="font-medium text-ink">Trello + WhatsApp</strong> para onboarding de parceiros (2025 – 2026).</li>
             </ul>
           </div>
 
@@ -570,7 +342,7 @@
           Fundamentos de Computação & Formação Acadêmica
         </h2>
         <p class="text-xs sm:text-sm text-muted mt-3 leading-relaxed">
-          Sólida base teórica em Análise e Desenvolvimento de Sistemas aliada à graduação em Processos Gerenciais e certificação USP/Esalq.
+          Base teórica em Análise e Desenvolvimento de Sistemas aliada à graduação em Processos Gerenciais e certificação USP/Esalq.
         </p>
       </div>
 
@@ -607,16 +379,6 @@
             </span>
           </button>
 
-          <button
-            onclick="copyText('(15) 9 8804-8747', 'Telefone copiado: (15) 9 8804-8747')"
-            class="case-row w-full py-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1 sm:gap-4 text-left cursor-pointer group"
-          >
-            <span class="text-[11px] uppercase tracking-wider sm:normal-case sm:tracking-normal sm:text-sm text-muted">Telefone / WhatsApp</span>
-            <span class="font-medium text-ink tabular-num group-hover:text-crimson transition-colors">
-              (15) 9 8804-8747 <span class="text-xs font-normal text-muted ml-1">(copiar)</span>
-            </span>
-          </button>
-
           <a
             href="https://www.linkedin.com/in/gabriel-martins-7a453ab6/"
             target="_blank"
@@ -641,15 +403,15 @@
             </span>
           </a>
 
-          <button
-            onclick="exportAtsPdf()"
-            class="case-row w-full py-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1 sm:gap-4 text-left cursor-pointer group"
+          <a
+            href="assets/Gabriel-Martins-CV.pdf" download
+            class="case-row w-full py-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1 sm:gap-4 text-left group"
           >
             <span class="text-[11px] uppercase tracking-wider sm:normal-case sm:tracking-normal sm:text-sm text-muted">Currículo Completo (ATS)</span>
             <span class="font-medium text-crimson">
-              Baixar / Imprimir PDF ↓
+              Baixar PDF ↓
             </span>
-          </button>
+          </a>
         </div>
 
         <footer class="mt-12 pt-6 hairline-t flex flex-wrap items-center justify-between gap-4 text-xs text-muted">
@@ -670,14 +432,17 @@
 
   <aside
     id="projectDrawer"
-    aria-hidden="true"
+    role="dialog"
+    aria-modal="true"
+    aria-label="Estudo de caso"
+    inert
     class="fixed top-0 right-0 z-50 h-full w-full max-w-xl drawer-panel transform translate-x-full transition-transform duration-300 ease-out flex flex-col justify-between"
   >
     <div class="px-6 sm:px-9 py-4 hairline-b flex items-center justify-between text-xs">
       <span class="uppercase tracking-[0.12em] text-crimson font-medium">
         Estudo de Caso • Arquitetura & Resultado
       </span>
-      <button onclick="closeCaseDrawer()" class="text-muted hover:text-ink transition-colors cursor-pointer">
+      <button id="drawerClose" onclick="closeCaseDrawer()" class="text-muted hover:text-ink transition-colors cursor-pointer">
         Fechar (Esc)
       </button>
     </div>
@@ -714,7 +479,7 @@
     <header class="border-b border-black pb-4 mb-5">
       <h1 class="text-2xl font-semibold tracking-tight">Gabriel Martins</h1>
       <p class="text-xs mt-1">
-        Sorocaba - SP | (15) 9 8804-8747 | gmr9904@gmail.com | linkedin.com/in/gabriel-martins-7a453ab6 | github.com/gabelowd
+        Sorocaba - SP | gmr9904@gmail.com | linkedin.com/in/gabriel-martins-7a453ab6 | github.com/gabelowd
       </p>
       <p class="text-xs font-medium mt-2">
         Objetivo: Estágio em Desenvolvimento de Sistemas / Tecnologia da Informação
@@ -725,7 +490,7 @@
       <div>
         <h2 class="text-xs font-bold uppercase tracking-wider border-b border-gray-300 pb-1 mb-2">Resumo Profissional</h2>
         <p class="text-xs">
-          Estudante de Análise e Desenvolvimento de Sistemas (início em 2026) com 4 anos de experiência corporativa nas áreas financeira, dados e implantação de sistemas. Sólida atuação em SQL, Power BI, Excel avançado e análise de indicadores. Inglês fluente e facilidade para integrar equipes técnicas e de negócio.
+          Estudante de Análise e Desenvolvimento de Sistemas (início em 2026) com 4 anos de experiência corporativa nas áreas financeira, dados e implantação de sistemas. Atuação com SQL, Power BI, Excel avançado e análise de indicadores. Inglês fluente e facilidade para integrar equipes técnicas e de negócio.
         </p>
       </div>
 
@@ -734,13 +499,13 @@
         <div class="mb-3">
           <div class="flex justify-between font-semibold text-xs">
             <span>Analista de Implantação Jr. — Afinz</span>
-            <span>2024 – Atual</span>
+            <span>2024 – 2026</span>
           </div>
           <ul class="list-disc pl-4 text-xs mt-1 space-y-0.5">
             <li>Coleta, tratamento e análise de dados de produtos financeiros e de crédito para tomada de decisão.</li>
             <li>Desenvolvimento de dashboards em Power BI que substituíram relatórios manuais e reduziram prazos operacionais em até 30%.</li>
             <li>Mapeamento de fluxos de sistema, homologação e interface com equipes de tecnologia, produto e negócio.</li>
-            <li>Idealização e execução de treinamento automatizado com IA generativa (HeyGen) e fluxo automatizado de atendimento via Trello + WhatsApp para onboarding de parceiros (2025 – Atual).</li>
+            <li>Idealização e execução de treinamento automatizado com IA generativa (HeyGen) e fluxo automatizado de atendimento via Trello + WhatsApp para onboarding de parceiros (2025 – 2026).</li>
           </ul>
         </div>
         <div>
@@ -774,1690 +539,11 @@
     </div>
   </section>
 
-  <!-- =========================================================================
-       APPLICATION LOGIC, TORN PAPER HERO, SWISS GRID & NAVIER-STOKES INK ENGINE
-       ========================================================================= -->
-  <script>
-    // -------------------------------------------------------------------------
-    // THEME STATE & SWISS ARCHITECTURAL GRID OVERLAY
-    // -------------------------------------------------------------------------
-    let currentTheme = 'light';
-
-    function drawSwissGrid() {
-      const gridCanvas = document.getElementById('swissGridCanvas');
-      if (!gridCanvas) return;
-      const ctx = gridCanvas.getContext('2d');
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
-      const w = window.innerWidth;
-      const h = window.innerHeight;
-
-      gridCanvas.width = Math.floor(w * dpr);
-      gridCanvas.height = Math.floor(h * dpr);
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      ctx.clearRect(0, 0, w, h);
-
-      // Keep mobile clean; render architectural hairline grid & + crosshairs on desktop
-      if (w < 1024) return;
-
-      const isDark = currentTheme === 'dark';
-      const lineStroke = isDark ? 'rgba(230, 228, 223, 0.045)' : 'rgba(26, 25, 24, 0.05)';
-      const crossStroke = isDark ? 'rgba(127, 166, 201, 0.22)' : 'rgba(35, 72, 106, 0.18)';
-
-      const cols = 6;
-      const colW = w / cols;
-      const rowH = Math.max(160, h / 4);
-
-      ctx.strokeStyle = lineStroke;
-      ctx.lineWidth = 1;
-
-      for (let c = 1; c < cols; c++) {
-        const x = Math.round(c * colW) + 0.5;
-        ctx.beginPath();
-        ctx.moveTo(x, 0);
-        ctx.lineTo(x, h);
-        ctx.stroke();
-      }
-
-      for (let r = 1; r * rowH < h; r++) {
-        const y = Math.round(r * rowH) + 0.5;
-        ctx.beginPath();
-        ctx.moveTo(0, y);
-        ctx.lineTo(w, y);
-        ctx.stroke();
-      }
-
-      ctx.strokeStyle = crossStroke;
-      ctx.lineWidth = 1;
-      const arm = 4;
-      for (let c = 1; c < cols; c++) {
-        const x = Math.round(c * colW) + 0.5;
-        for (let r = 1; r * rowH < h; r++) {
-          const y = Math.round(r * rowH) + 0.5;
-          ctx.beginPath();
-          ctx.moveTo(x - arm, y);
-          ctx.lineTo(x + arm, y);
-          ctx.moveTo(x, y - arm);
-          ctx.lineTo(x, y + arm);
-          ctx.stroke();
-        }
-      }
-    }
-
-    function setTheme(mode) {
-      currentTheme = mode === 'dark' ? 'dark' : 'light';
-      const htmlEl = document.documentElement;
-      const btnLight = document.getElementById('btnLight');
-      const btnDark = document.getElementById('btnDark');
-
-      if (currentTheme === 'dark') {
-        htmlEl.classList.add('dark');
-        if (btnDark) {
-          btnDark.classList.add('font-medium', 'text-ink');
-          btnDark.classList.remove('text-muted');
-        }
-        if (btnLight) {
-          btnLight.classList.remove('font-medium', 'text-ink');
-          btnLight.classList.add('text-muted');
-        }
-      } else {
-        htmlEl.classList.remove('dark');
-        if (btnLight) {
-          btnLight.classList.add('font-medium', 'text-ink');
-          btnLight.classList.remove('text-muted');
-        }
-        if (btnDark) {
-          btnDark.classList.remove('font-medium', 'text-ink');
-          btnDark.classList.add('text-muted');
-        }
-      }
-
-      drawSwissGrid();
-    }
-
-    // -------------------------------------------------------------------------
-    // PROCEDURAL WEB AUDIO PAPER-TEAR SOUND ENGINE (SUBTLE CELLULOSE FIBERS)
-    // -------------------------------------------------------------------------
-    const paperSoundEngine = (() => {
-      let audioCtx = null;
-      let masterGain = null;
-      let bandpassFilter = null;
-      let highpassFilter = null;
-      let isMuted = false;
-      let isInitialized = false;
-      let silenceTimer = null;
-
-      function init() {
-        if (isInitialized) return;
-        try {
-          const AudioContextClass = window.AudioContext || window.webkitAudioContext;
-          if (!AudioContextClass) return;
-
-          audioCtx = new AudioContextClass();
-
-          // Create 2 seconds of textured pink/brown cellulose noise
-          const sampleRate = audioCtx.sampleRate;
-          const length = sampleRate * 2;
-          const buffer = audioCtx.createBuffer(1, length, sampleRate);
-          const data = buffer.getChannelData(0);
-
-          let b0 = 0, b1 = 0, b2 = 0;
-          for (let i = 0; i < length; i++) {
-            const white = Math.random() * 2 - 1;
-            b0 = 0.997 * b0 + white * 0.029;
-            b1 = 0.985 * b1 + white * 0.032;
-            b2 = 0.950 * b2 + white * 0.048;
-            // Add tiny micro-pop impulses characteristic of snapping paper fibers
-            const fiberSnap = Math.random() > 0.986 ? (Math.random() * 2 - 1) * 0.65 : 0;
-            data[i] = (b0 + b1 + b2 + white * 0.18 + fiberSnap) * 0.55;
-          }
-
-          const noiseSource = audioCtx.createBufferSource();
-          noiseSource.buffer = buffer;
-          noiseSource.loop = true;
-
-          // Shape frequency response to crisp matte cotton paper
-          highpassFilter = audioCtx.createBiquadFilter();
-          highpassFilter.type = 'highpass';
-          highpassFilter.frequency.value = 520;
-
-          bandpassFilter = audioCtx.createBiquadFilter();
-          bandpassFilter.type = 'bandpass';
-          bandpassFilter.frequency.value = 1650;
-          bandpassFilter.Q.value = 0.85;
-
-          masterGain = audioCtx.createGain();
-          masterGain.gain.value = 0.0;
-
-          noiseSource.connect(highpassFilter);
-          highpassFilter.connect(bandpassFilter);
-          bandpassFilter.connect(masterGain);
-          masterGain.connect(audioCtx.destination);
-
-          noiseSource.start(0);
-          isInitialized = true;
-        } catch (e) {
-          // Audio blocked or unsupported
-        }
-      }
-
-      function triggerRipPulse(intensity) {
-        if (isMuted) return;
-        if (!isInitialized) init();
-        if (!audioCtx || !masterGain) return;
-
-        if (audioCtx.state === 'suspended') {
-          audioCtx.resume().catch(() => {});
-        }
-
-        const now = audioCtx.currentTime;
-        const clamped = Math.min(1, Math.max(0.08, intensity));
-        // Subtle, refined maximum volume (0.048) so it feels tactile and never intrusive
-        const targetGain = clamped * 0.048;
-
-        // Slightly vary resonant frequency to mimic changing fiber tension
-        if (bandpassFilter) {
-          bandpassFilter.frequency.setTargetAtTime(1350 + Math.random() * 680, now, 0.015);
-        }
-
-        masterGain.gain.cancelScheduledValues(now);
-        masterGain.gain.setTargetAtTime(targetGain, now, 0.012);
-
-        clearTimeout(silenceTimer);
-        silenceTimer = setTimeout(() => {
-          if (audioCtx && masterGain) {
-            masterGain.gain.setTargetAtTime(0.0, audioCtx.currentTime, 0.025);
-          }
-        }, 65);
-      }
-
-      function toggleMute() {
-        isMuted = !isMuted;
-        if (isMuted && audioCtx && masterGain) {
-          masterGain.gain.setTargetAtTime(0.0, audioCtx.currentTime, 0.01);
-        }
-        return !isMuted;
-      }
-
-      return { triggerRipPulse, toggleMute };
-    })();
-
-    function toggleTearSound() {
-      const active = paperSoundEngine.toggleMute();
-      const btn = document.getElementById('btnToggleSound');
-      if (btn) {
-        btn.textContent = active ? 'Som: Ativo' : 'Som: Mudo';
-      }
-    }
-
-    // -------------------------------------------------------------------------
-    // INTERACTIVE TORN-PAPER HERO ENGINE (PRE-NOTCHED, 2-LAYER FIBERS & DUAL SHADOW)
-    // -------------------------------------------------------------------------
-    const tearHeroEngine = (() => {
-      const canvas = document.getElementById('tearHeroCanvas');
-      if (!canvas) return { reset: () => {}, isRevealed: () => true };
-
-      const ctx = canvas.getContext('2d');
-      const SEGMENTS = 240;
-      let width = 0;
-      let height = 0;
-      let dpr = 1;
-
-      // Per-segment tear state
-      let openCurrent = new Float32Array(SEGMENTS + 1);
-      let openTarget = new Float32Array(SEGMENTS + 1);
-      let baseTearY = new Float32Array(SEGMENTS + 1);
-      let topEdgeNoise = new Float32Array(SEGMENTS + 1);
-      let botEdgeNoise = new Float32Array(SEGMENTS + 1);
-      let topRimWidth = new Float32Array(SEGMENTS + 1);
-      let botRimWidth = new Float32Array(SEGMENTS + 1);
-
-      let autoExpandTriggered = false;
-      let lastPointerX = null;
-      let lastPointerY = null;
-      let pointerDownPos = null;
-
-      // Pre-render tactile paper grain pattern for realistic matte paper feel
-      function createPaperGrainPattern() {
-        const off = document.createElement('canvas');
-        off.width = 128;
-        off.height = 128;
-        const octx = off.getContext('2d');
-        octx.fillStyle = '#191817';
-        octx.fillRect(0, 0, 128, 128);
-        for (let i = 0; i < 1800; i++) {
-          const gx = Math.random() * 128;
-          const gy = Math.random() * 128;
-          const bright = Math.random() > 0.5;
-          octx.fillStyle = bright ? 'rgba(255,255,255,0.022)' : 'rgba(0,0,0,0.045)';
-          octx.fillRect(gx, gy, 1.3, 1.3);
-        }
-        return ctx.createPattern(off, 'repeat');
-      }
-
-      const paperPattern = createPaperGrainPattern();
-
-      function buildTearGeometry() {
-        for (let i = 0; i <= SEGMENTS; i++) {
-          const t = i / SEGMENTS;
-          // Gentle diagonal slope across screen
-          const slope = height * (0.54 - 0.10 * t);
-          const macroWave =
-            Math.sin(t * Math.PI * 5.2) * 11 +
-            Math.sin(t * Math.PI * 13.7 + 1.1) * 5.5 +
-            Math.cos(t * Math.PI * 29.0) * 2.5;
-          baseTearY[i] = slope + macroWave;
-
-          // Jagged micro-fibers along top and bottom torn edges
-          topEdgeNoise[i] =
-            Math.sin(i * 0.65) * 3.2 +
-            Math.cos(i * 1.45 + 0.7) * 2.1 +
-            (Math.sin(i * 3.1) * 1.2);
-          botEdgeNoise[i] =
-            Math.cos(i * 0.58 + 0.4) * 3.2 +
-            Math.sin(i * 1.38) * 2.1 +
-            (Math.cos(i * 2.9) * 1.2);
-
-          // Variable white cotton fiber rim thickness
-          topRimWidth[i] = 5.5 + Math.abs(Math.sin(i * 0.42 + 0.3)) * 6.5 + Math.abs(Math.cos(i * 1.15)) * 3.2;
-          botRimWidth[i] = 5.5 + Math.abs(Math.cos(i * 0.39 + 0.8)) * 6.5 + Math.abs(Math.sin(i * 1.22)) * 3.2;
-        }
-      }
-
-      function applyStarterNotch() {
-        const notchSegments = 16;
-        for (let i = 0; i <= notchSegments; i++) {
-          const falloff = Math.cos((i / notchSegments) * (Math.PI * 0.5));
-          const notchOpen = 28 * falloff * falloff;
-          openTarget[i] = Math.max(openTarget[i], notchOpen);
-          openCurrent[i] = Math.max(openCurrent[i], notchOpen);
-        }
-      }
-
-      function resize() {
-        const rect = canvas.getBoundingClientRect();
-        dpr = Math.min(window.devicePixelRatio || 1, 2);
-        width = Math.max(1, rect.width || window.innerWidth);
-        height = Math.max(1, rect.height || (window.innerHeight - 50));
-
-        canvas.width = Math.floor(width * dpr);
-        canvas.height = Math.floor(height * dpr);
-
-        buildTearGeometry();
-
-        if (autoExpandTriggered) {
-          for (let i = 0; i <= SEGMENTS; i++) {
-            openTarget[i] = height * 0.76;
-          }
-        } else {
-          applyStarterNotch();
-        }
-      }
-
-      function reset() {
-        autoExpandTriggered = false;
-        lastPointerX = null;
-        lastPointerY = null;
-        for (let i = 0; i <= SEGMENTS; i++) {
-          openCurrent[i] = 0;
-          openTarget[i] = 0;
-        }
-        applyStarterNotch();
-        const label = document.getElementById('tearProgressLabel');
-        if (label) {
-          label.textContent = 'Passe o cursor ou deslize para rasgar o papel';
-        }
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-      }
-
-      function isRevealed() {
-        if (autoExpandTriggered) return true;
-        if (window.scrollY > height * 0.42) return true;
-        let sum = 0;
-        for (let i = 0; i <= SEGMENTS; i += 8) {
-          sum += openCurrent[i];
-        }
-        return (sum / (SEGMENTS / 8 + 1)) > 48;
-      }
-
-      function triggerFullReveal() {
-        if (!autoExpandTriggered) {
-          autoExpandTriggered = true;
-          paperSoundEngine.triggerRipPulse(0.7);
-          const label = document.getElementById('tearProgressLabel');
-          if (label) {
-            label.textContent = 'Papel rasgado • Role para explorar';
-          }
-        }
-        for (let i = 0; i <= SEGMENTS; i++) {
-          openTarget[i] = height * 0.76;
-        }
-      }
-
-      function applyTearAt(clientX, clientY, speed) {
-        if (autoExpandTriggered) return;
-        const rect = canvas.getBoundingClientRect();
-        const x = clientX - rect.left;
-        const y = clientY - rect.top;
-        if (x < -20 || x > width + 20 || y < -20 || y > height + 20) return;
-
-        const centerIdx = Math.max(0, Math.min(SEGMENTS, Math.round((x / Math.max(1, width)) * SEGMENTS)));
-        const distFromLine = Math.abs(y - baseTearY[centerIdx]);
-        const grabThreshold = Math.max(130, height * 0.26);
-
-        if (distFromLine > grabThreshold) return;
-
-        const radiusSegs = Math.max(12, Math.round(SEGMENTS * 0.085));
-        const desiredOpening = Math.min(height * 0.72, Math.max(height * 0.30, height * 0.28 + speed * 2.4));
-
-        let newlyTorn = 0;
-        for (let i = Math.max(0, centerIdx - radiusSegs); i <= Math.min(SEGMENTS, centerIdx + radiusSegs); i++) {
-          const norm = (i - centerIdx) / radiusSegs;
-          const weight = Math.cos(norm * Math.PI * 0.5);
-          const candidate = desiredOpening * weight * weight;
-          if (candidate > openTarget[i]) {
-            newlyTorn += (candidate - openTarget[i]);
-            openTarget[i] = candidate;
-          }
-        }
-
-        if (newlyTorn > 1.5) {
-          paperSoundEngine.triggerRipPulse(Math.min(1, 0.22 + speed * 0.035));
-        }
-
-        // Check if more than 52% of the horizontal span is torn open
-        let openedCount = 0;
-        for (let i = 0; i <= SEGMENTS; i++) {
-          if (openTarget[i] > height * 0.20) openedCount++;
-        }
-        if (openedCount / (SEGMENTS + 1) >= 0.52) {
-          triggerFullReveal();
-        }
-      }
-
-      canvas.addEventListener('pointerdown', (e) => {
-        pointerDownPos = { x: e.clientX, y: e.clientY, time: performance.now() };
-        lastPointerX = e.clientX;
-        lastPointerY = e.clientY;
-        applyTearAt(e.clientX, e.clientY, 12);
-      }, { passive: true });
-
-      canvas.addEventListener('pointermove', (e) => {
-        if (lastPointerX === null || lastPointerY === null) {
-          lastPointerX = e.clientX;
-          lastPointerY = e.clientY;
-          applyTearAt(e.clientX, e.clientY, 8);
-          return;
-        }
-        const dx = e.clientX - lastPointerX;
-        const dy = e.clientY - lastPointerY;
-        const dist = Math.hypot(dx, dy);
-        const steps = Math.min(8, Math.max(1, Math.ceil(dist / 14)));
-        for (let s = 1; s <= steps; s++) {
-          const t = s / steps;
-          applyTearAt(lastPointerX + dx * t, lastPointerY + dy * t, dist);
-        }
-        lastPointerX = e.clientX;
-        lastPointerY = e.clientY;
-      }, { passive: true });
-
-      canvas.addEventListener('pointerup', (e) => {
-        if (!pointerDownPos) return;
-        const dist = Math.hypot(e.clientX - pointerDownPos.x, e.clientY - pointerDownPos.y);
-        const elapsed = performance.now() - pointerDownPos.time;
-        if (dist < 14 && elapsed < 380 && !autoExpandTriggered) {
-          triggerFullReveal();
-        }
-        pointerDownPos = null;
-      }, { passive: true });
-
-      canvas.addEventListener('pointerleave', () => {
-        lastPointerX = null;
-        lastPointerY = null;
-      }, { passive: true });
-
-      function render() {
-        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-        ctx.clearRect(0, 0, width, height);
-
-        const isMobile = width < 640;
-        const cx = width * 0.5;
-        const cy = height * 0.5;
-
-        // Smooth spring interpolation toward target tear opening
-        for (let i = 0; i <= SEGMENTS; i++) {
-          openCurrent[i] += (openTarget[i] - openCurrent[i]) * 0.14;
-        }
-
-        // 1. Crimson Interior Layer (Revealed Underneath)
-        const bgGrad = ctx.createLinearGradient(0, 0, 0, height);
-        bgGrad.addColorStop(0, '#781015');
-        bgGrad.addColorStop(0.5, '#A82026');
-        bgGrad.addColorStop(1, '#6B0D12');
-        ctx.fillStyle = bgGrad;
-        ctx.fillRect(0, 0, width, height);
-
-        // Subtle inner vignette for depth inside the tear
-        const radGrad = ctx.createRadialGradient(cx, cy, width * 0.08, cx, cy, Math.max(width, height) * 0.65);
-        radGrad.addColorStop(0, 'rgba(255, 255, 255, 0.04)');
-        radGrad.addColorStop(1, 'rgba(12, 4, 5, 0.42)');
-        ctx.fillStyle = radGrad;
-        ctx.fillRect(0, 0, width, height);
-
-        // 2. Revealed Typography inside the Crimson Tear
-        ctx.save();
-        ctx.textAlign = 'center';
-        ctx.textBaseline = 'middle';
-
-        // Eyebrow tag
-        ctx.fillStyle = 'rgba(250, 248, 243, 0.8)';
-        ctx.font = `500 ${isMobile ? 9.5 : 11.5}px "JetBrains Mono", monospace`;
-        ctx.fillText('PORTFÓLIO  •  ENGENHARIA DE SOFTWARE & DADOS', cx, cy - (isMobile ? 38 : 54));
-
-        // Main Hero Name inside the Crimson Tear (Syne)
-        const nameSize = isMobile ? 33 : Math.min(68, width * 0.052);
-        ctx.fillStyle = '#FAF8F3';
-        ctx.font = `600 ${nameSize}px "Syne", sans-serif`;
-        ctx.fillText('Gabriel Martins', cx, cy);
-
-        // Subtitle
-        ctx.fillStyle = 'rgba(250, 248, 243, 0.88)';
-        ctx.font = `400 ${isMobile ? 13 : 17}px Inter, sans-serif`;
-        ctx.fillText('Desenvolvimento de Sistemas, Dados & Automação', cx, cy + (isMobile ? 36 : 54));
-        ctx.restore();
-
-        // Compute upper & lower torn edge coordinates
-        const stepX = width / SEGMENTS;
-        const topY = new Float32Array(SEGMENTS + 1);
-        const botY = new Float32Array(SEGMENTS + 1);
-        for (let i = 0; i <= SEGMENTS; i++) {
-          topY[i] = baseTearY[i] - openCurrent[i] * 0.52 + topEdgeNoise[i];
-          botY[i] = baseTearY[i] + openCurrent[i] * 0.48 + botEdgeNoise[i];
-        }
-
-        // 3. Upper Torn Paper Flap (Dual-layer cotton fiber + drop shadow)
-        ctx.save();
-        // Outer grey-cotton fiber rim
-        ctx.beginPath();
-        ctx.moveTo(0, 0);
-        ctx.lineTo(width, 0);
-        for (let i = SEGMENTS; i >= 0; i--) {
-          ctx.lineTo(i * stepX, topY[i] + topRimWidth[i] * 1.35);
-        }
-        ctx.closePath();
-        ctx.shadowColor = 'rgba(0, 0, 0, 0.58)';
-        ctx.shadowBlur = 16;
-        ctx.shadowOffsetY = 7;
-        ctx.fillStyle = '#CBC5BA';
-        ctx.fill();
-
-        // Inner bright white paper fiber rim
-        ctx.shadowColor = 'transparent';
-        ctx.beginPath();
-        ctx.moveTo(0, 0);
-        ctx.lineTo(width, 0);
-        for (let i = SEGMENTS; i >= 0; i--) {
-          ctx.lineTo(i * stepX, topY[i] + topRimWidth[i] * 0.72);
-        }
-        ctx.closePath();
-        ctx.fillStyle = '#F5F2EB';
-        ctx.fill();
-
-        // Dark matte surface sheet
-        ctx.beginPath();
-        ctx.moveTo(0, 0);
-        ctx.lineTo(width, 0);
-        for (let i = SEGMENTS; i >= 0; i--) {
-          ctx.lineTo(i * stepX, topY[i]);
-        }
-        ctx.closePath();
-        ctx.fillStyle = paperPattern || '#191817';
-        ctx.fill();
-        ctx.restore();
-
-        // 4. Lower Torn Paper Flap (Dual-layer cotton fiber + upward drop shadow)
-        ctx.save();
-        // Outer grey-cotton fiber rim
-        ctx.beginPath();
-        ctx.moveTo(0, height);
-        ctx.lineTo(width, height);
-        for (let i = SEGMENTS; i >= 0; i--) {
-          ctx.lineTo(i * stepX, botY[i] - botRimWidth[i] * 1.35);
-        }
-        ctx.closePath();
-        ctx.shadowColor = 'rgba(0, 0, 0, 0.55)';
-        ctx.shadowBlur = 16;
-        ctx.shadowOffsetY = -6;
-        ctx.fillStyle = '#CBC5BA';
-        ctx.fill();
-
-        // Inner bright white paper fiber rim
-        ctx.shadowColor = 'transparent';
-        ctx.beginPath();
-        ctx.moveTo(0, height);
-        ctx.lineTo(width, height);
-        for (let i = SEGMENTS; i >= 0; i--) {
-          ctx.lineTo(i * stepX, botY[i] - botRimWidth[i] * 0.72);
-        }
-        ctx.closePath();
-        ctx.fillStyle = '#F5F2EB';
-        ctx.fill();
-
-        // Dark matte surface sheet
-        ctx.beginPath();
-        ctx.moveTo(0, height);
-        ctx.lineTo(width, height);
-        for (let i = SEGMENTS; i >= 0; i--) {
-          ctx.lineTo(i * stepX, botY[i]);
-        }
-        ctx.closePath();
-        ctx.fillStyle = paperPattern || '#191817';
-        ctx.fill();
-        ctx.restore();
-
-        // 5. Perforation Guide Line & Clean Center Prompt (when not yet torn open)
-        let avgOpen = 0;
-        for (let i = 0; i <= SEGMENTS; i += 6) avgOpen += openCurrent[i];
-        avgOpen /= (SEGMENTS / 6 + 1);
-
-        if (!autoExpandTriggered && avgOpen < 34) {
-          const fade = Math.max(0, 1 - avgOpen / 34);
-          const promptText = isMobile ? 'DESLIZE OU TOQUE PARA RASGAR' : 'ARRASTE O CURSOR OU CLIQUE PARA RASGAR';
-          ctx.save();
-          ctx.font = `500 ${isMobile ? 10 : 11}px "JetBrains Mono", monospace`;
-          const textWidth = ctx.measureText(promptText).width;
-          const gapHalf = textWidth * 0.5 + 22;
-
-          // Left dashed segment (interrupted before center text)
-          ctx.strokeStyle = `rgba(244, 241, 234, ${0.28 * fade})`;
-          ctx.lineWidth = 1;
-          ctx.setLineDash([5, 6]);
-          ctx.beginPath();
-          let startedLeft = false;
-          for (let i = 16; i <= SEGMENTS; i++) {
-            const px = i * stepX;
-            if (px >= cx - gapHalf) break;
-            if (!startedLeft) {
-              ctx.moveTo(px, baseTearY[i]);
-              startedLeft = true;
-            } else {
-              ctx.lineTo(px, baseTearY[i]);
-            }
-          }
-          ctx.stroke();
-
-          // Right dashed segment (resumes after center text)
-          ctx.beginPath();
-          let startedRight = false;
-          for (let i = 0; i <= SEGMENTS - 6; i++) {
-            const px = i * stepX;
-            if (px <= cx + gapHalf) continue;
-            if (!startedRight) {
-              ctx.moveTo(px, baseTearY[i]);
-              startedRight = true;
-            } else {
-              ctx.lineTo(px, baseTearY[i]);
-            }
-          }
-          ctx.stroke();
-
-          // Clean centered prompt text
-          ctx.setLineDash([]);
-          ctx.textAlign = 'center';
-          ctx.textBaseline = 'middle';
-          ctx.fillStyle = `rgba(244, 241, 234, ${0.78 * fade})`;
-          const centerMidY = baseTearY[Math.round(SEGMENTS * 0.5)];
-          ctx.fillText(promptText, cx, centerMidY);
-          ctx.restore();
-        }
-
-        requestAnimationFrame(render);
-      }
-
-      window.addEventListener('resize', resize);
-      resize();
-      if (document.fonts && document.fonts.ready) {
-        document.fonts.ready.then(() => resize());
-      }
-      requestAnimationFrame(render);
-
-      return { reset, isRevealed };
-    })();
-
-    function resetPaperTear() {
-      tearHeroEngine.reset();
-    }
-
-    // -------------------------------------------------------------------------
-    // ARCHITECTURE SVG DIAGRAM FOR CASE 01 (BEFORE VS. AFTER)
-    // -------------------------------------------------------------------------
-    function renderAutomationDiagram() {
-      return `
-        <div class="pt-5 hairline-t">
-          <span class="text-xs uppercase tracking-[0.14em] text-crimson font-medium block mb-3">
-            Arquitetura do Fluxo • Antes vs. Depois
-          </span>
-          <div class="p-4 hairline-all" style="background-color: var(--bg);">
-            <svg viewBox="0 0 540 198" class="w-full h-auto block" role="img" aria-label="Comparativo entre o processo manual anterior e o fluxo automatizado com WhatsApp, Trello, HeyGen e Google Drive">
-              <!-- ROW 1: ANTES (MANUAL) -->
-              <text x="6" y="16" fill="var(--muted)" font-size="9.5" font-family="Inter, sans-serif" font-weight="600" letter-spacing="1.2">
-                ANTES • FLUXO MANUAL (GARGALO OPERACIONAL)
-              </text>
-
-              <rect x="6" y="26" width="114" height="36" fill="none" stroke="var(--border)" stroke-width="1"/>
-              <text x="63" y="48" fill="var(--muted)" font-size="10.5" font-family="Inter, sans-serif" text-anchor="middle">Novo Parceiro</text>
-
-              <line x1="120" y1="44" x2="142" y2="44" stroke="var(--border)" stroke-width="1"/>
-              <polygon points="142,41 148,44 142,47" fill="var(--muted)"/>
-
-              <rect x="148" y="26" width="124" height="36" fill="none" stroke="var(--border)" stroke-width="1"/>
-              <text x="210" y="48" fill="var(--muted)" font-size="10.5" font-family="Inter, sans-serif" text-anchor="middle">Agenda Manual</text>
-
-              <line x1="272" y1="44" x2="294" y2="44" stroke="var(--border)" stroke-width="1"/>
-              <polygon points="294,41 300,44 294,47" fill="var(--muted)"/>
-
-              <rect x="300" y="26" width="118" height="36" fill="none" stroke="var(--border)" stroke-width="1"/>
-              <text x="359" y="48" fill="var(--muted)" font-size="10.5" font-family="Inter, sans-serif" text-anchor="middle">Call no Teams</text>
-
-              <line x1="418" y1="44" x2="438" y2="44" stroke="var(--border)" stroke-width="1"/>
-              <polygon points="438,41 444,44 438,47" fill="var(--muted)"/>
-
-              <rect x="444" y="26" width="90" height="36" fill="none" stroke="var(--border)" stroke-width="1"/>
-              <text x="489" y="48" fill="var(--muted)" font-size="10.5" font-family="Inter, sans-serif" text-anchor="middle">Suporte 1:1</text>
-
-              <!-- DIVIDER -->
-              <line x1="6" y1="80" x2="534" y2="80" stroke="var(--border)" stroke-width="1" stroke-dasharray="3 3"/>
-
-              <!-- ROW 2: DEPOIS (AUTOMATIZADO) -->
-              <text x="6" y="100" fill="var(--accent)" font-size="9.5" font-family="Inter, sans-serif" font-weight="600" letter-spacing="1.2">
-                DEPOIS • ARQUITETURA AUTOMATIZADA (IA + CHATBOT)
-              </text>
-
-              <!-- Node 1: WhatsApp + Bot Trello -->
-              <rect x="6" y="114" width="142" height="58" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1"/>
-              <text x="77" y="139" fill="var(--ink)" font-size="10.5" font-family="Inter, sans-serif" font-weight="600" text-anchor="middle">WhatsApp + Trello Bot</text>
-              <text x="77" y="154" fill="var(--muted)" font-size="9.5" font-family="Inter, sans-serif" text-anchor="middle">Triagem &amp; Resposta Auto</text>
-
-              <!-- Branch connectors -->
-              <line x1="148" y1="132" x2="188" y2="124" stroke="var(--accent)" stroke-width="1"/>
-              <polygon points="188,121 194,123 189,127" fill="var(--accent)"/>
-
-              <line x1="148" y1="154" x2="188" y2="168" stroke="var(--border)" stroke-width="1"/>
-              <polygon points="188,165 194,169 187,171" fill="var(--muted)"/>
-
-              <!-- Upper Branch: HeyGen IA -->
-              <rect x="194" y="106" width="156" height="36" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1"/>
-              <text x="272" y="128" fill="var(--ink)" font-size="10.5" font-family="Inter, sans-serif" font-weight="500" text-anchor="middle">Vídeo IA Modular (HeyGen)</text>
-
-              <line x1="350" y1="124" x2="378" y2="124" stroke="var(--accent)" stroke-width="1"/>
-              <polygon points="378,121 384,124 378,127" fill="var(--accent)"/>
-
-              <!-- Upper End: Google Drive -->
-              <rect x="384" y="106" width="150" height="36" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1"/>
-              <text x="459" y="128" fill="var(--ink)" font-size="10.5" font-family="Inter, sans-serif" font-weight="500" text-anchor="middle">Entrega via Google Drive</text>
-
-              <!-- Lower Branch: Escalonamento Analista -->
-              <rect x="194" y="152" width="340" height="32" fill="none" stroke="var(--border)" stroke-width="1"/>
-              <text x="364" y="172" fill="var(--muted)" font-size="10" font-family="Inter, sans-serif" text-anchor="middle">
-                Dúvidas específicas / Bloqueios → Direcionamento ao Analista
-              </text>
-            </svg>
-          </div>
-        </div>
-      `;
-    }
-
-    // -------------------------------------------------------------------------
-    // STRUCTURED PORTFOLIO DATA (PROBLEMA -> DECISÃO TÉCNICA -> IMPACTO)
-    // -------------------------------------------------------------------------
-    const casesData = [
-      {
-        id: 'automacao-ia-parceiros',
-        num: '01',
-        period: '2025 – Atual',
-        category: 'IA Generativa & Automação • Iniciativa Própria',
-        filterKeys: ['IA & Automação'],
-        title: 'Automação com IA & Chatbot para Onboarding de Parceiros',
-        lead: 'Idealização e execução ponta a ponta de trilha de treinamento em vídeo com IA generativa (HeyGen) e atendimento automatizado via Trello + WhatsApp, eliminando gargalos de agenda.',
-        stack: ['HeyGen (IA Generativa)', 'Trello Automation', 'WhatsApp Fluxos', 'Google Drive'],
-        problem: 'Cada novo parceiro exigia agendamento individual, envio de links e condução manual de treinamentos ao vivo via Microsoft Teams, além de suporte manual recorrente pelo WhatsApp — gerando gargalos de agenda e consumo de horas operacionais.',
-        decision: 'Idealizei e executei duas frentes integradas: (1) criação de treinamento automatizado com IA generativa (HeyGen) em módulos reutilizáveis, permitindo gerar rapidamente vídeos personalizados para parceiros com regras específicas e disponibilizá-los em estrutura organizada no Google Drive para adoção imediata dentro das diretrizes de governança da empresa; e (2) construção de fluxo automatizado no Trello integrado ao WhatsApp para triagem e interação automática, direcionando aos analistas apenas dúvidas específicas ou bloqueios de plataforma.',
-        impact: 'Eliminação completa da necessidade de agendar horários no Microsoft Teams para treinamentos padrão, redução significativa do atendimento manual repetitivo no WhatsApp e ganho de escala no onboarding — com evolução futura mapeada para portal web dedicado.',
-        hasDiagram: true,
-        repoUrl: null,
-        statusLabel: 'Em operação / piloto validado na Afinz'
-      },
-      {
-        id: 'pipeline-dados-eficiencia',
-        num: '02',
-        period: '2024 – Atual',
-        category: 'Dados, BI & Processos • Operações Financeiras',
-        filterKeys: ['SQL', 'Power BI'],
-        title: 'Pipeline de Indicadores de Crédito & Eficiência Operacional',
-        lead: 'Substituição de relatórios manuais por dashboards analíticos em Power BI e tratamento estruturado de bases de crédito e inadimplência.',
-        stack: ['Power BI', 'SQL / Modelagem', 'Excel Avançado', 'Salesforce CRM'],
-        problem: 'Consolidação manual de planilhas operacionais de crédito e pós-venda atrasava a leitura de indicadores de inadimplência e criava retrabalho diário entre áreas.',
-        decision: 'Padronização da extração e saneamento das bases de dados, estruturando indicadores de performance (KPIs) automatizados em Power BI e rotinas otimizadas para leitura executiva em tempo real.',
-        impact: 'Redução mensurável de até 30% nos prazos operacionais das rotinas envolvidas e maior confiabilidade na tomada de decisão de produto e operação.',
-        hasDiagram: false,
-        repoUrl: null,
-        statusLabel: 'Implementado em ambiente corporativo (Afinz)'
-      },
-      {
-        id: 'modelagem-dados-python-sql-js',
-        num: '03',
-        period: '2026',
-        category: 'Engenharia de Software & Dados • Python, SQL & JS',
-        filterKeys: ['Python', 'SQL', 'JavaScript'],
-        title: 'Pipeline Analítico em Python, Modelagem Relacional SQL & Regras Modulares em JS',
-        lead: 'Arquitetura prática unindo bancos relacionais normalizados (3FN), scripts reprodutíveis de análise exploratória em Python (USP/Esalq) e motores de regras de negócio desacoplados em JavaScript ES6+.',
-        stack: ['Python (Pandas & ML)', 'SQL Relacional (3FN)', 'JavaScript (ES6+)', 'POO & Git'],
-        problem: 'Regras de validação de onboarding, transições de status operacional e cálculos de indicadores frequentemente ficam acoplados em planilhas ou código monolítico, dificultando rastreabilidade, auditoria e evolução.',
-        decision: 'Separação clara em três camadas: (1) modelagem relacional normalizada em SQL com chaves estrangeiras, constraints de integridade e queries analíticas otimizadas para coortes operacionais; (2) scripts em Python para limpeza de datasets, tratamento de outliers e modelagem preditiva aplicada na certificação MBA USP/Esalq; e (3) módulos orientados a objetos em JavaScript ES6+ isolando regras de transição de estado.',
-        impact: 'Estrutura modular limpa, reprodutível e auditável que demonstra domínio prático de back-end, engenharia de dados e boas práticas de arquitetura de software.',
-        hasDiagram: false,
-        repoUrl: 'https://github.com/gabelowd',
-        statusLabel: 'Código & estudos disponíveis no GitHub'
-      }
-    ];
-
-    const adsFoundations = [
-      {
-        title: 'Construção de Algoritmos',
-        tag: 'Lógica & Estruturas',
-        summary: 'Decomposição de problemas, controle de fluxo, estruturas de repetição, manipulação de arrays/objetos e validação rigorosa de entradas em JavaScript.'
-      },
-      {
-        title: 'Banco de Dados & SQL',
-        tag: 'Modelagem & Queries',
-        summary: 'Modelagem relacional, chaves primárias e estrangeiras, integridade referencial e escrita de consultas SQL para extração e cruzamento de indicadores.'
-      },
-      {
-        title: 'Programação Orientada a Objetos',
-        tag: 'Arquitetura Modular',
-        summary: 'Encapsulamento, abstração, responsabilidade única e organização de entidades de negócio (parceiros, contratos, etapas de implantação) em código reutilizável.'
-      },
-      {
-        title: 'Engenharia de Software',
-        tag: 'Ciclo de Vida & Requisitos',
-        summary: 'Levantamento de requisitos funcionais e não funcionais, documentação de fluxos, critérios de aceite e homologação alinhados ao negócio.'
-      },
-      {
-        title: 'Arquitetura & Sistemas de Informação',
-        tag: 'Infra & Integração',
-        summary: 'Compreensão de como aplicações, bancos de dados, APIs e processos organizacionais se comunicam ponta a ponta em ambientes corporativos.'
-      }
-    ];
-
-    let activeSubjectIdx = 0;
-    let activeCaseFilter = 'Todos';
-    const caseFilterOptions = ['Todos', 'IA & Automação', 'SQL', 'Python', 'Power BI', 'JavaScript'];
-
-    function filterCases(tag) {
-      activeCaseFilter = tag;
-      renderCasesList();
-    }
-
-    function renderCasesList() {
-      const filterBar = document.getElementById('caseFilterBar');
-      if (filterBar) {
-        filterBar.innerHTML = caseFilterOptions.map(tag => {
-          const isActive = activeCaseFilter === tag;
-          return `
-            <button
-              onclick="filterCases('${tag}')"
-              class="no-halo font-mono-tech text-[11px] px-2.5 py-1 transition-colors cursor-pointer hairline-all ${isActive ? 'font-medium text-ink' : 'text-muted hover:text-ink'}"
-              style="${isActive ? 'background-color: var(--accent-soft); border-color: var(--accent);' : ''}"
-            >
-              ${tag}
-            </button>
-          `;
-        }).join('');
-      }
-
-      const container = document.getElementById('casesListContainer');
-      if (!container) return;
-
-      const filtered = activeCaseFilter === 'Todos'
-        ? casesData
-        : casesData.filter(item => item.filterKeys && item.filterKeys.includes(activeCaseFilter));
-
-      container.innerHTML = filtered.map(item => `
-        <article
-          onclick="openCaseDrawer('${item.id}')"
-          class="case-row py-6 cursor-pointer group"
-        >
-          <div class="flex items-baseline justify-between gap-4 text-xs text-muted">
-            <span class="font-mono-tech text-[11px] text-crimson font-medium">${item.num} • ${item.category}</span>
-            <span class="font-mono-tech text-[11px] text-slate-accent shrink-0">${item.period}</span>
-          </div>
-
-          <div class="flex items-start justify-between gap-4 mt-1.5">
-            <h3 class="font-display text-lg sm:text-xl font-medium text-ink group-hover:text-crimson transition-colors">
-              ${item.title}
-            </h3>
-            <span class="text-xs text-muted group-hover:text-crimson transition-colors shrink-0 mt-1">
-              Ler estudo →
-            </span>
-          </div>
-
-          <p class="text-sm text-muted leading-relaxed mt-2">
-            ${item.lead}
-          </p>
-
-          <div class="flex flex-wrap gap-2 mt-3.5">
-            ${item.stack.map(tech => `
-              <span class="no-halo font-mono-tech text-[11px] text-slate-accent px-2 py-0.5 hairline-all">
-                ${tech}
-              </span>
-            `).join('')}
-          </div>
-        </article>
-      `).join('');
-    }
-
-    function renderEducationSection() {
-      const container = document.getElementById('educationStageContainer');
-      if (!container) return;
-
-      const selected = adsFoundations[activeSubjectIdx] || adsFoundations[0];
-      container.innerHTML = `
-        <div class="pt-5 hairline-t">
-          <div class="flex items-center justify-between mb-3">
-            <span class="font-mono-tech text-xs uppercase tracking-[0.12em] text-crimson font-medium">
-              1º Ano de ADS — Disciplinas & Aplicação Prática
-            </span>
-            <span class="font-mono-tech text-xs text-slate-accent">0${activeSubjectIdx + 1} / 0${adsFoundations.length}</span>
-          </div>
-
-          <div class="flex flex-wrap gap-2 mb-4">
-            ${adsFoundations.map((subj, idx) => {
-              const active = idx === activeSubjectIdx;
-              return `
-                <button
-                  onclick="selectSubject(${idx})"
-                  class="no-halo px-3 py-1.5 text-xs transition-colors cursor-pointer hairline-all ${active ? 'font-medium text-ink' : 'text-muted hover:text-ink'}"
-                  style="${active ? 'background-color: var(--accent-soft); border-color: var(--accent);' : ''}"
-                >
-                  ${subj.title}
-                </button>
-              `;
-            }).join('')}
-          </div>
-
-          <div class="p-4 hairline-all" style="background-color: var(--accent-soft);">
-            <div class="flex items-center justify-between">
-              <span class="font-display text-sm font-medium text-ink">${selected.title}</span>
-              <span class="no-halo font-mono-tech text-[11px] text-slate-accent font-medium">${selected.tag}</span>
-            </div>
-            <p class="text-sm text-muted leading-relaxed mt-2">
-              ${selected.summary}
-            </p>
-          </div>
-        </div>
-
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mt-7 pt-6 hairline-t">
-          <div>
-            <h3 class="font-mono-tech text-xs uppercase tracking-[0.12em] text-crimson font-medium mb-3">
-              Formação Acadêmica
-            </h3>
-            <div class="space-y-4">
-              <div class="pb-4 hairline-b">
-                <div class="flex items-baseline justify-between gap-2">
-                  <span class="font-display text-sm font-medium text-ink">Análise e Desenvolvimento de Sistemas</span>
-                  <span class="font-mono-tech text-xs text-crimson font-medium shrink-0">2026 – 2028</span>
-                </div>
-                <p class="text-xs text-muted mt-0.5">Início em 2026 • Base em Algoritmos, SQL, POO e Engenharia de Software</p>
-              </div>
-
-              <div>
-                <div class="flex items-baseline justify-between gap-2">
-                  <span class="font-display text-sm font-medium text-ink">Tecnólogo em Processos Gerenciais</span>
-                  <span class="font-mono-tech text-xs text-slate-accent shrink-0">2025</span>
-                </div>
-                <p class="text-xs text-muted mt-0.5">Universidade Anhembi Morumbi • Concluído</p>
-              </div>
-            </div>
-          </div>
-
-          <div>
-            <h3 class="font-mono-tech text-xs uppercase tracking-[0.12em] text-crimson font-medium mb-3">
-              Certificações & Idiomas
-            </h3>
-            <ul class="space-y-2.5 text-xs">
-              <li class="flex justify-between gap-2 pb-2 hairline-b">
-                <span class="text-ink font-medium">Introdução a Machine Learning com Python</span>
-                <span class="font-mono-tech text-[11px] text-crimson font-medium shrink-0">MBA USP/Esalq • mar/2026</span>
-              </li>
-              <li class="flex justify-between gap-2 pb-2 hairline-b">
-                <span class="text-ink">Excel Avançado</span>
-                <span class="font-mono-tech text-[11px] text-slate-accent shrink-0">Alura • 2022</span>
-              </li>
-              <li class="flex justify-between gap-2 pb-2 hairline-b">
-                <span class="text-ink">Introdução à Administração</span>
-                <span class="font-mono-tech text-[11px] text-slate-accent shrink-0">Fundação Bradesco • 2020</span>
-              </li>
-              <li class="pt-0.5 text-muted">
-                <strong class="font-medium text-ink">Idiomas:</strong> Português (Nativo) • Inglês (Fluente) • Espanhol (Intermediário)
-              </li>
-            </ul>
-          </div>
-        </div>
-      `;
-    }
-
-    function selectSubject(idx) {
-      activeSubjectIdx = idx;
-      renderEducationSection();
-    }
-
-    // -------------------------------------------------------------------------
-    // SCROLL REVEAL & STICKY HEADER SCROLL-SPY OBSERVER
-    // -------------------------------------------------------------------------
-    function initScrollObservers() {
-      const revealBlocks = document.querySelectorAll('.reveal-block');
-      const revealObserver = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add('is-visible');
-          }
-        });
-      }, { threshold: 0.01 });
-
-      revealBlocks.forEach(block => revealObserver.observe(block));
-
-      function ensureBlocksVisibleOnScroll() {
-        const triggerLine = window.innerHeight * 0.94;
-        revealBlocks.forEach(block => {
-          if (!block.classList.contains('is-visible')) {
-            const rect = block.getBoundingClientRect();
-            if (rect.top < triggerLine) {
-              block.classList.add('is-visible');
-            }
-          }
-        });
-      }
-
-      const sections = document.querySelectorAll('#editorialMain section[id]');
-      const navLinks = document.querySelectorAll('.scroll-nav-link');
-
-      const spyObserver = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-          if (entry.isIntersecting) {
-            const id = entry.target.getAttribute('id');
-            navLinks.forEach(link => {
-              const isMatch = link.getAttribute('data-scroll-nav') === id;
-              if (isMatch) {
-                link.classList.remove('text-muted');
-                link.classList.add('text-crimson', 'font-medium');
-              } else {
-                link.classList.remove('text-crimson', 'font-medium');
-                link.classList.add('text-muted');
-              }
-            });
-          }
-        });
-      }, { rootMargin: '-25% 0px -55% 0px', threshold: 0 });
-
-      sections.forEach(sec => spyObserver.observe(sec));
-
-      // Top 4px Crimson Reading Progress Bar
-      const progressBar = document.getElementById('scrollProgressBar');
-      function updateScrollProgress() {
-        ensureBlocksVisibleOnScroll();
-        if (!progressBar) return;
-        const scrollTop = Math.max(
-          window.scrollY || 0,
-          window.pageYOffset || 0,
-          document.documentElement ? document.documentElement.scrollTop : 0,
-          document.body ? document.body.scrollTop : 0
-        );
-        const fullHeight = Math.max(
-          document.body ? document.body.scrollHeight : 0,
-          document.documentElement ? document.documentElement.scrollHeight : 0
-        );
-        const docHeight = fullHeight - window.innerHeight;
-        const pct = docHeight > 0 ? Math.min(100, Math.max(0, (scrollTop / docHeight) * 100)) : 0;
-        progressBar.style.width = `${pct.toFixed(2)}%`;
-      }
-      window.addEventListener('scroll', updateScrollProgress, { passive: true });
-      document.addEventListener('scroll', updateScrollProgress, { passive: true });
-      document.body.addEventListener('scroll', updateScrollProgress, { passive: true });
-      window.addEventListener('resize', updateScrollProgress, { passive: true });
-      window.addEventListener('load', updateScrollProgress, { passive: true });
-      updateScrollProgress();
-    }
-
-    // -------------------------------------------------------------------------
-    // CASE STUDY DRAWER
-    // -------------------------------------------------------------------------
-    function openCaseDrawer(caseId) {
-      const item = casesData.find(c => c.id === caseId);
-      if (!item) return;
-
-      const body = document.getElementById('drawerBody');
-      body.innerHTML = `
-        <div>
-          <div class="flex items-center justify-between text-xs text-muted">
-            <span class="text-crimson font-medium uppercase tracking-wider">${item.num} • ${item.category}</span>
-            <span class="tabular-num">${item.period}</span>
-          </div>
-          <h2 class="text-2xl font-light text-ink mt-2 leading-snug">
-            ${item.title}
-          </h2>
-        </div>
-
-        ${item.hasDiagram ? renderAutomationDiagram() : ''}
-
-        <div class="space-y-5 pt-5 hairline-t text-sm leading-relaxed">
-          <div>
-            <h3 class="text-xs uppercase tracking-[0.14em] text-crimson font-medium mb-1.5">
-              01. Contexto & Problema
-            </h3>
-            <p class="text-muted">${item.problem}</p>
-          </div>
-
-          <div>
-            <h3 class="text-xs uppercase tracking-[0.14em] text-crimson font-medium mb-1.5">
-              02. Decisão Técnica & Execução
-            </h3>
-            <p class="text-muted">${item.decision}</p>
-          </div>
-
-          <div class="p-4 hairline-all" style="background-color: var(--accent-soft);">
-            <h3 class="text-xs uppercase tracking-[0.14em] text-crimson font-medium mb-1.5">
-              03. Impacto Mensurável
-            </h3>
-            <p class="text-ink font-medium text-xs sm:text-sm">${item.impact}</p>
-          </div>
-        </div>
-
-        <div class="pt-5 hairline-t">
-          <span class="text-xs uppercase tracking-[0.12em] text-muted block mb-2.5">
-            Ferramentas & Conceitos Aplicados
-          </span>
-          <div class="flex flex-wrap gap-2">
-            ${item.stack.map(s => `
-              <span class="text-xs text-muted px-2.5 py-1 hairline-all">${s}</span>
-            `).join('')}
-          </div>
-        </div>
-
-        <div class="pt-5 hairline-t flex items-center justify-between text-xs">
-          <span class="text-muted">${item.statusLabel}</span>
-          ${item.repoUrl ? `
-            <a href="${item.repoUrl}" target="_blank" rel="noopener noreferrer" class="font-medium text-crimson hover:opacity-80">
-              Ver código no GitHub ↗
-            </a>
-          ` : ''}
-        </div>
-      `;
-
-      document.getElementById('drawerBackdrop').classList.remove('hidden');
-      const drawer = document.getElementById('projectDrawer');
-      drawer.classList.remove('translate-x-full');
-      drawer.setAttribute('aria-hidden', 'false');
-    }
-
-    function closeCaseDrawer() {
-      document.getElementById('drawerBackdrop').classList.add('hidden');
-      const drawer = document.getElementById('projectDrawer');
-      drawer.classList.add('translate-x-full');
-      drawer.setAttribute('aria-hidden', 'true');
-    }
-
-    // -------------------------------------------------------------------------
-    // CLIPBOARD & ATS PDF EXPORT
-    // -------------------------------------------------------------------------
-    let toastTimer = null;
-    function showToast(msg) {
-      const toast = document.getElementById('toastNotification');
-      document.getElementById('toastText').textContent = msg;
-      toast.classList.remove('opacity-0', 'translate-y-2');
-      clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => {
-        toast.classList.add('opacity-0', 'translate-y-2');
-      }, 2600);
-    }
-
-    function copyText(text, feedback) {
-      const textarea = document.createElement('textarea');
-      textarea.value = text;
-      textarea.style.position = 'fixed';
-      textarea.style.opacity = '0';
-      document.body.appendChild(textarea);
-      textarea.select();
-      try {
-        document.execCommand('copy');
-        showToast(feedback);
-      } catch (err) {
-        showToast(text);
-      }
-      document.body.removeChild(textarea);
-    }
-
-    function copyEmail() {
-      copyText('gmr9904@gmail.com', 'E-mail copiado: gmr9904@gmail.com');
-    }
-
-    function exportAtsPdf() {
-      window.print();
-    }
-
-    // -------------------------------------------------------------------------
-    // WEBGL NAVIER-STOKES INK-IN-WATER ENGINE (EXACT v7 PHYSICS, ZERO FLICKER)
-    // -------------------------------------------------------------------------
-    const inkFluidEngine = (() => {
-      const canvas = document.getElementById('inkCanvas');
-      if (!canvas) return {};
-
-      const pointer = {
-        x: 0.5,
-        y: 0.5,
-        prevX: 0.5,
-        prevY: 0.5,
-        dx: 0,
-        dy: 0,
-        moved: false,
-        initialized: false
-      };
-
-      function updatePointer(clientX, clientY) {
-        const nx = clientX / Math.max(1, window.innerWidth);
-        const ny = 1.0 - clientY / Math.max(1, window.innerHeight);
-
-        if (!pointer.initialized) {
-          pointer.x = nx;
-          pointer.y = ny;
-          pointer.prevX = nx;
-          pointer.prevY = ny;
-          pointer.initialized = true;
-          return;
-        }
-
-        pointer.dx = nx - pointer.x;
-        pointer.dy = ny - pointer.y;
-        pointer.prevX = pointer.x;
-        pointer.prevY = pointer.y;
-        pointer.x = nx;
-        pointer.y = ny;
-        pointer.moved = true;
-      }
-
-      function initWebGL() {
-        const gl = canvas.getContext('webgl', { alpha: true, antialias: false, preserveDrawingBuffer: false });
-        if (!gl) return false;
-
-        const extHalfFloat = gl.getExtension('OES_texture_half_float');
-        const extLinear = gl.getExtension('OES_texture_half_float_linear');
-        const extFloat = gl.getExtension('OES_texture_float');
-        const texType = extHalfFloat ? extHalfFloat.HALF_FLOAT_OES : (extFloat ? gl.FLOAT : gl.UNSIGNED_BYTE);
-        const filter = (extHalfFloat && extLinear) || extFloat ? gl.LINEAR : gl.NEAREST;
-
-        const baseVert = `
-          attribute vec2 aPosition;
-          varying vec2 vUv;
-          varying vec2 vL;
-          varying vec2 vR;
-          varying vec2 vT;
-          varying vec2 vB;
-          uniform vec2 texelSize;
-          void main() {
-            vUv = aPosition * 0.5 + 0.5;
-            vL = vUv - vec2(texelSize.x, 0.0);
-            vR = vUv + vec2(texelSize.x, 0.0);
-            vT = vUv + vec2(0.0, texelSize.y);
-            vB = vUv - vec2(0.0, texelSize.y);
-            gl_Position = vec4(aPosition, 0.0, 1.0);
-          }
-        `;
-
-        const splatFrag = `
-          precision highp float;
-          varying vec2 vUv;
-          uniform sampler2D uTarget;
-          uniform float aspectRatio;
-          uniform vec3 color;
-          uniform vec2 point;
-          uniform float radius;
-          void main() {
-            vec2 p = vUv - point.xy;
-            p.x *= aspectRatio;
-            vec3 splat = exp(-dot(p, p) / radius) * color;
-            vec3 base = texture2D(uTarget, vUv).xyz;
-            gl_FragColor = vec4(base + splat, 1.0);
-          }
-        `;
-
-        const advectionFrag = `
-          precision highp float;
-          varying vec2 vUv;
-          uniform sampler2D uVelocity;
-          uniform sampler2D uSource;
-          uniform vec2 texelSize;
-          uniform float dt;
-          uniform float dissipation;
-          void main() {
-            vec2 coord = vUv - dt * texture2D(uVelocity, vUv).xy * texelSize;
-            vec4 result = texture2D(uSource, coord);
-            float decay = 1.0 + dissipation * dt;
-            gl_FragColor = result / decay;
-          }
-        `;
-
-        const divergenceFrag = `
-          precision mediump float;
-          varying vec2 vUv;
-          varying vec2 vL;
-          varying vec2 vR;
-          varying vec2 vT;
-          varying vec2 vB;
-          uniform sampler2D uVelocity;
-          void main() {
-            float L = texture2D(uVelocity, vL).x;
-            float R = texture2D(uVelocity, vR).x;
-            float T = texture2D(uVelocity, vT).y;
-            float B = texture2D(uVelocity, vB).y;
-            float div = 0.5 * (R - L + T - B);
-            gl_FragColor = vec4(div, 0.0, 0.0, 1.0);
-          }
-        `;
-
-        const curlFrag = `
-          precision mediump float;
-          varying vec2 vUv;
-          varying vec2 vL;
-          varying vec2 vR;
-          varying vec2 vT;
-          varying vec2 vB;
-          uniform sampler2D uVelocity;
-          void main() {
-            float L = texture2D(uVelocity, vL).y;
-            float R = texture2D(uVelocity, vR).y;
-            float T = texture2D(uVelocity, vT).x;
-            float B = texture2D(uVelocity, vB).x;
-            float vorticity = R - L - T + B;
-            gl_FragColor = vec4(0.5 * vorticity, 0.0, 0.0, 1.0);
-          }
-        `;
-
-        const vorticityFrag = `
-          precision highp float;
-          varying vec2 vUv;
-          varying vec2 vL;
-          varying vec2 vR;
-          varying vec2 vT;
-          varying vec2 vB;
-          uniform sampler2D uVelocity;
-          uniform sampler2D uCurl;
-          uniform float curl;
-          uniform float dt;
-          void main() {
-            float L = texture2D(uCurl, vL).x;
-            float R = texture2D(uCurl, vR).x;
-            float T = texture2D(uCurl, vT).x;
-            float B = texture2D(uCurl, vB).x;
-            float C = texture2D(uCurl, vUv).x;
-            vec2 force = 0.5 * vec2(abs(T) - abs(B), abs(R) - abs(L));
-            force /= length(force) + 0.0001;
-            force *= curl * C;
-            force.y *= -1.0;
-            vec2 vel = texture2D(uVelocity, vUv).xy;
-            gl_FragColor = vec4(vel + force * dt, 0.0, 1.0);
-          }
-        `;
-
-        const pressureFrag = `
-          precision mediump float;
-          varying vec2 vUv;
-          varying vec2 vL;
-          varying vec2 vR;
-          varying vec2 vT;
-          varying vec2 vB;
-          uniform sampler2D uPressure;
-          uniform sampler2D uDivergence;
-          void main() {
-            float L = texture2D(uPressure, vL).x;
-            float R = texture2D(uPressure, vR).x;
-            float T = texture2D(uPressure, vT).x;
-            float B = texture2D(uPressure, vB).x;
-            float divergence = texture2D(uDivergence, vUv).x;
-            float pressure = (L + R + B + T - divergence) * 0.25;
-            gl_FragColor = vec4(pressure, 0.0, 0.0, 1.0);
-          }
-        `;
-
-        const gradSubFrag = `
-          precision mediump float;
-          varying vec2 vUv;
-          varying vec2 vL;
-          varying vec2 vR;
-          varying vec2 vT;
-          varying vec2 vB;
-          uniform sampler2D uPressure;
-          uniform sampler2D uVelocity;
-          void main() {
-            float L = texture2D(uPressure, vL).x;
-            float R = texture2D(uPressure, vR).x;
-            float T = texture2D(uPressure, vT).x;
-            float B = texture2D(uPressure, vB).x;
-            vec2 velocity = texture2D(uVelocity, vUv).xy;
-            velocity.xy -= vec2(R - L, T - B);
-            gl_FragColor = vec4(velocity, 0.0, 1.0);
-          }
-        `;
-
-        const displayFrag = `
-          precision highp float;
-          varying vec2 vUv;
-          uniform sampler2D uTexture;
-          uniform float uDarkMode;
-          void main() {
-            float d = clamp(texture2D(uTexture, vUv).r, 0.0, 3.0);
-            if (d < 0.003) discard;
-            float absorb = 1.0 - exp(-d * 2.15);
-            float core = smoothstep(0.18, 1.5, d);
-            vec3 lightTint = mix(vec3(0.76, 0.19, 0.22), vec3(0.42, 0.04, 0.06), core);
-            vec3 darkTint  = mix(vec3(0.44, 0.07, 0.09), vec3(0.82, 0.22, 0.25), core);
-            vec3 col = mix(lightTint, darkTint, uDarkMode);
-            float alpha = absorb * mix(0.46, 0.54, uDarkMode);
-            gl_FragColor = vec4(col * alpha, alpha);
-          }
-        `;
-
-        function compileShader(type, source) {
-          const shader = gl.createShader(type);
-          gl.shaderSource(shader, source);
-          gl.compileShader(shader);
-          if (!gl.getShaderParameter(shader, gl.COMPILE_STATUS)) {
-            console.warn(gl.getShaderInfoLog(shader));
-            return null;
-          }
-          return shader;
-        }
-
-        function createProgram(fragSource) {
-          const vs = compileShader(gl.VERTEX_SHADER, baseVert);
-          const fs = compileShader(gl.FRAGMENT_SHADER, fragSource);
-          if (!vs || !fs) return null;
-          const prog = gl.createProgram();
-          gl.attachShader(prog, vs);
-          gl.attachShader(prog, fs);
-          gl.linkProgram(prog);
-          if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) return null;
-
-          const uniforms = {};
-          const count = gl.getProgramParameter(prog, gl.ACTIVE_UNIFORMS);
-          for (let i = 0; i < count; i++) {
-            const name = gl.getActiveUniform(prog, i).name;
-            uniforms[name] = gl.getUniformLocation(prog, name);
-          }
-          return { program: prog, uniforms };
-        }
-
-        const splatProg = createProgram(splatFrag);
-        const advectionProg = createProgram(advectionFrag);
-        const divergenceProg = createProgram(divergenceFrag);
-        const curlProg = createProgram(curlFrag);
-        const vorticityProg = createProgram(vorticityFrag);
-        const pressureProg = createProgram(pressureFrag);
-        const gradSubProg = createProgram(gradSubFrag);
-        const displayProg = createProgram(displayFrag);
-
-        if (!splatProg || !advectionProg || !displayProg) return false;
-
-        const quadBuffer = gl.createBuffer();
-        gl.bindBuffer(gl.ARRAY_BUFFER, quadBuffer);
-        gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, -1, 1, 1, 1, 1, -1]), gl.STATIC_DRAW);
-
-        function blit(target) {
-          gl.bindBuffer(gl.ARRAY_BUFFER, quadBuffer);
-          gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
-          gl.enableVertexAttribArray(0);
-          if (target == null) {
-            gl.viewport(0, 0, gl.drawingBufferWidth, gl.drawingBufferHeight);
-            gl.bindFramebuffer(gl.FRAMEBUFFER, null);
-          } else {
-            gl.viewport(0, 0, target.width, target.height);
-            gl.bindFramebuffer(gl.FRAMEBUFFER, target.fbo);
-          }
-          gl.drawArrays(gl.TRIANGLE_FAN, 0, 4);
-        }
-
-        function createFBO(w, h) {
-          gl.activeTexture(gl.TEXTURE0);
-          const tex = gl.createTexture();
-          gl.bindTexture(gl.TEXTURE_2D, tex);
-          gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, filter);
-          gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, filter);
-          gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
-          gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
-          gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, w, h, 0, gl.RGBA, texType, null);
-
-          const fbo = gl.createFramebuffer();
-          gl.bindFramebuffer(gl.FRAMEBUFFER, fbo);
-          gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, tex, 0);
-          gl.viewport(0, 0, w, h);
-          gl.clear(gl.COLOR_BUFFER_BIT);
-
-          return {
-            texture: tex,
-            fbo,
-            width: w,
-            height: h,
-            texelSizeX: 1.0 / w,
-            texelSizeY: 1.0 / h,
-            attach(id) {
-              gl.activeTexture(gl.TEXTURE0 + id);
-              gl.bindTexture(gl.TEXTURE_2D, tex);
-              return id;
-            }
-          };
-        }
-
-        function createDoubleFBO(w, h) {
-          let fbo1 = createFBO(w, h);
-          let fbo2 = createFBO(w, h);
-          return {
-            width: w,
-            height: h,
-            texelSizeX: fbo1.texelSizeX,
-            texelSizeY: fbo1.texelSizeY,
-            get read() { return fbo1; },
-            get write() { return fbo2; },
-            swap() { const temp = fbo1; fbo1 = fbo2; fbo2 = temp; }
-          };
-        }
-
-        let simW, simH, dyeW, dyeH;
-        let velocity, dye, divergence, curlFBO, pressure;
-
-        function initFramebuffers() {
-          const aspect = canvas.width / Math.max(1, canvas.height);
-          simW = Math.max(144, Math.round(160 * aspect));
-          simH = 160;
-          dyeW = Math.max(440, Math.round(512 * aspect));
-          dyeH = 512;
-
-          velocity = createDoubleFBO(simW, simH);
-          dye = createDoubleFBO(dyeW, dyeH);
-          divergence = createFBO(simW, simH);
-          curlFBO = createFBO(simW, simH);
-          pressure = createDoubleFBO(simW, simH);
-        }
-
-        function resizeCanvas() {
-          const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
-          const w = Math.floor(window.innerWidth * dpr);
-          const h = Math.floor(window.innerHeight * dpr);
-          if (canvas.width !== w || canvas.height !== h) {
-            canvas.width = w;
-            canvas.height = h;
-            initFramebuffers();
-          }
-        }
-
-        resizeCanvas();
-        window.addEventListener('resize', () => {
-          resizeCanvas();
-          drawSwissGrid();
-        });
-
-        function useProgram(progObj, target) {
-          gl.useProgram(progObj.program);
-          if (progObj.uniforms.texelSize && target) {
-            gl.uniform2f(progObj.uniforms.texelSize, target.texelSizeX, target.texelSizeY);
-          }
-        }
-
-        function splat(x, y, dx, dy, dyeScale) {
-          const aspect = canvas.width / Math.max(1, canvas.height);
-
-          useProgram(splatProg, velocity);
-          gl.uniform1i(splatProg.uniforms.uTarget, velocity.read.attach(0));
-          gl.uniform1f(splatProg.uniforms.aspectRatio, aspect);
-          gl.uniform2f(splatProg.uniforms.point, x, y);
-          gl.uniform3f(splatProg.uniforms.color, dx * 4800.0, dy * 4800.0, 0.0);
-          gl.uniform1f(splatProg.uniforms.radius, 0.00105);
-          blit(velocity.write);
-          velocity.swap();
-
-          useProgram(splatProg, dye);
-          gl.uniform1i(splatProg.uniforms.uTarget, dye.read.attach(0));
-          gl.uniform1f(splatProg.uniforms.aspectRatio, aspect);
-          gl.uniform2f(splatProg.uniforms.point, x, y);
-          gl.uniform3f(splatProg.uniforms.color, dyeScale, 0.0, 0.0);
-          gl.uniform1f(splatProg.uniforms.radius, 0.0012);
-          blit(dye.write);
-          dye.swap();
-        }
-
-        let lastTime = performance.now();
-
-        function step(now) {
-          const dt = Math.min((now - lastTime) / 1000, 0.0166);
-          lastTime = now;
-
-          if (pointer.moved) {
-            pointer.moved = false;
-            // Only inject visible water ink once the hero tear cover is opened or scrolled past
-            if (tearHeroEngine.isRevealed()) {
-              const dist = Math.hypot(pointer.dx, pointer.dy);
-              const steps = Math.min(10, Math.max(1, Math.ceil(dist * 85)));
-              const normalizedDye = 0.36 / Math.sqrt(steps);
-              for (let s = 1; s <= steps; s++) {
-                const t = s / steps;
-                const ix = pointer.prevX + (pointer.x - pointer.prevX) * t;
-                const iy = pointer.prevY + (pointer.y - pointer.prevY) * t;
-                splat(ix, iy, pointer.dx / steps, pointer.dy / steps, normalizedDye);
-              }
-            }
-          }
-
-          gl.disable(gl.BLEND);
-
-          useProgram(curlProg, velocity);
-          gl.uniform1i(curlProg.uniforms.uVelocity, velocity.read.attach(0));
-          blit(curlFBO);
-
-          useProgram(vorticityProg, velocity);
-          gl.uniform1i(vorticityProg.uniforms.uVelocity, velocity.read.attach(0));
-          gl.uniform1i(vorticityProg.uniforms.uCurl, curlFBO.attach(1));
-          gl.uniform1f(vorticityProg.uniforms.curl, 32.0);
-          gl.uniform1f(vorticityProg.uniforms.dt, dt);
-          blit(velocity.write);
-          velocity.swap();
-
-          useProgram(divergenceProg, velocity);
-          gl.uniform1i(divergenceProg.uniforms.uVelocity, velocity.read.attach(0));
-          blit(divergence);
-
-          useProgram(pressureProg, pressure);
-          gl.uniform1i(pressureProg.uniforms.uDivergence, divergence.attach(0));
-          for (let i = 0; i < 16; i++) {
-            gl.uniform1i(pressureProg.uniforms.uPressure, pressure.read.attach(1));
-            blit(pressure.write);
-            pressure.swap();
-          }
-
-          useProgram(gradSubProg, velocity);
-          gl.uniform1i(gradSubProg.uniforms.uPressure, pressure.read.attach(0));
-          gl.uniform1i(gradSubProg.uniforms.uVelocity, velocity.read.attach(1));
-          blit(velocity.write);
-          velocity.swap();
-
-          useProgram(advectionProg, velocity);
-          gl.uniform1i(advectionProg.uniforms.uVelocity, velocity.read.attach(0));
-          gl.uniform1i(advectionProg.uniforms.uSource, velocity.read.attach(0));
-          gl.uniform1f(advectionProg.uniforms.dt, dt);
-          gl.uniform1f(advectionProg.uniforms.dissipation, 0.35);
-          blit(velocity.write);
-          velocity.swap();
-
-          useProgram(advectionProg, dye);
-          gl.uniform1i(advectionProg.uniforms.uVelocity, velocity.read.attach(0));
-          gl.uniform1i(advectionProg.uniforms.uSource, dye.read.attach(1));
-          gl.uniform1f(advectionProg.uniforms.dt, dt);
-          gl.uniform1f(advectionProg.uniforms.dissipation, 1.15);
-          blit(dye.write);
-          dye.swap();
-
-          gl.viewport(0, 0, gl.drawingBufferWidth, gl.drawingBufferHeight);
-          gl.bindFramebuffer(gl.FRAMEBUFFER, null);
-          gl.clearColor(0, 0, 0, 0);
-          gl.clear(gl.COLOR_BUFFER_BIT);
-          gl.enable(gl.BLEND);
-          gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
-
-          gl.useProgram(displayProg.program);
-          gl.uniform1i(displayProg.uniforms.uTexture, dye.read.attach(0));
-          gl.uniform1f(displayProg.uniforms.uDarkMode, currentTheme === 'dark' ? 1.0 : 0.0);
-          blit(null);
-
-          requestAnimationFrame(step);
-        }
-
-        requestAnimationFrame(step);
-        return true;
-      }
-
-      window.addEventListener('pointermove', (e) => {
-        updatePointer(e.clientX, e.clientY);
-      }, { passive: true });
-
-      window.addEventListener('pointerdown', (e) => {
-        pointer.initialized = false;
-        updatePointer(e.clientX, e.clientY);
-        pointer.dx = 0.015;
-        pointer.dy = 0.025;
-        pointer.moved = true;
-      }, { passive: true });
-
-      window.addEventListener('touchmove', (e) => {
-        if (e.touches && e.touches.length > 0) {
-          updatePointer(e.touches[0].clientX, e.touches[0].clientY);
-        }
-      }, { passive: true });
-
-      initWebGL();
-      return {};
-    })();
-
-    // -------------------------------------------------------------------------
-    // KEYBOARD SHORTCUT (ESC FOR DRAWER) & INITIALIZATION
-    // -------------------------------------------------------------------------
-    window.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape') {
-        closeCaseDrawer();
-      }
-    });
-
-    window.addEventListener('DOMContentLoaded', () => {
-      setTheme('light');
-      drawSwissGrid();
-      renderCasesList();
-      renderEducationSection();
-      initScrollObservers();
-    });
-  </script>
+  <script src="js/theme.js"></script>
+  <script src="js/sound.js"></script>
+  <script src="js/hero.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/ink.js"></script>
 </body>
 </html>
