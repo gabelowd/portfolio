@@ -121,7 +121,7 @@ const casesData = [
     filterKeys: ['JavaScript'],
     title: 'Este Portfólio: Site Interativo em JavaScript Puro',
     lead: 'Site responsivo, sem framework de JavaScript, com capa interativa em Canvas, efeito de fluido em WebGL, tema claro e escuro e currículo em PDF.',
-    stack: ['HTML & CSS', 'JavaScript', 'Canvas 2D & WebGL', 'Tailwind CSS', 'GitHub Pages'],
+    stack: ['HTML & CSS', 'JavaScript', 'Canvas 2D & WebGL', 'Tailwind CSS', 'Netlify'],
     problem: 'Quem recruta tem pouco tempo e precisa entender rapidamente quem é o candidato, o que ele fez e como entrar em contato.',
     decision: 'Página única organizada em visão geral, cases, trajetória, formação e contato. O código é separado por responsabilidade, as animações pausam quando não estão em uso e a preferência por menos movimento é respeitada.',
     impact: 'Site publicado como página estática, navegável por teclado e adaptado a celular e computador.',

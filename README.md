@@ -3,7 +3,7 @@
 Meu portfólio pessoal: quem eu sou, os projetos em que trabalhei e meu currículo.
 Sou estudante de Análise e Desenvolvimento de Sistemas, com 4 anos de experiência no setor financeiro em dados, crédito e implantação de sistemas.
 
-**Acesse:** https://gabelowd.github.io/portfolio/
+**Acesse:** https://gabrielmartins-dev.netlify.app/
 
 ![Capa do portfólio](assets/og-image.png)
 
@@ -19,7 +19,7 @@ Sou estudante de Análise e Desenvolvimento de Sistemas, com 4 anos de experiên
 
 ## Tecnologias
 
-HTML, CSS, JavaScript (sem framework), Tailwind CSS, Canvas 2D, WebGL e Web Audio API. Publicação com GitHub Pages.
+HTML, CSS, JavaScript (sem framework), Tailwind CSS, Canvas 2D, WebGL e Web Audio API. Publicação na Netlify.
 
 ## Estrutura
 
