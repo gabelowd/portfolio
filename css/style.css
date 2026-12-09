@@ -230,6 +230,7 @@ body {
    PRINT STYLESHEET — CLEAN ATS-FRIENDLY PDF RESUME EXPORT
    ========================================================================= */
 @media print {
+      html { background: #FFFFFF !important; }
   body {
     background: #FFFFFF !important;
     color: #111111 !important;
@@ -240,6 +241,8 @@ body {
   }
   #atsPrintSheet {
     display: block !important;
+    zoom: 0.86;
+    padding: 0 !important;
   }
 }
 
