@@ -47,23 +47,26 @@
   <header id="topUtilityBar" class="sticky-header">
     <div class="max-w-6xl mx-auto px-4 sm:px-8 py-3 flex items-center justify-between gap-3 text-xs">
       <!-- Left Scroll Spy Links (Desktop) -->
-      <a href="#tearHeroSection" class="font-display font-semibold text-sm text-ink whitespace-nowrap">Gabriel Martins</a>
+      <a href="#tearHeroSection" class="font-display font-semibold text-sm text-ink whitespace-nowrap max-[359px]:hidden">Gabriel Martins</a>
 
-      <nav aria-label="Navegação por seções" class="hidden lg:flex items-center gap-5">
+      <nav aria-label="Navegação por seções" class="hidden xl:flex items-center gap-4">
         <a href="#sec-overview" data-scroll-nav="sec-overview" class="scroll-nav-link text-muted hover:text-ink transition-colors">
           <span class="font-mono-tech text-[11px] text-slate-accent mr-1">00</span>Visão Geral
         </a>
+        <a href="#sec-about" data-scroll-nav="sec-about" class="scroll-nav-link text-muted hover:text-ink transition-colors">
+          <span class="font-mono-tech text-[11px] text-slate-accent mr-1">01</span>Sobre
+        </a>
         <a href="#sec-cases" data-scroll-nav="sec-cases" class="scroll-nav-link text-muted hover:text-ink transition-colors">
-          <span class="font-mono-tech text-[11px] text-slate-accent mr-1">01</span>Cases
+          <span class="font-mono-tech text-[11px] text-slate-accent mr-1">02</span>Cases
         </a>
         <a href="#sec-experience" data-scroll-nav="sec-experience" class="scroll-nav-link text-muted hover:text-ink transition-colors">
-          <span class="font-mono-tech text-[11px] text-slate-accent mr-1">02</span>Trajetória
+          <span class="font-mono-tech text-[11px] text-slate-accent mr-1">03</span>Trajetória
         </a>
         <a href="#sec-education" data-scroll-nav="sec-education" class="scroll-nav-link text-muted hover:text-ink transition-colors">
-          <span class="font-mono-tech text-[11px] text-slate-accent mr-1">03</span>Base ADS
+          <span class="font-mono-tech text-[11px] text-slate-accent mr-1">04</span>Base ADS
         </a>
         <a href="#sec-contact" data-scroll-nav="sec-contact" class="scroll-nav-link text-muted hover:text-ink transition-colors">
-          <span class="font-mono-tech text-[11px] text-slate-accent mr-1">04</span>Contato
+          <span class="font-mono-tech text-[11px] text-slate-accent mr-1">05</span>Contato
         </a>
       </nav>
 
@@ -82,6 +85,8 @@
         </a>
 
         <span class="h-3 w-[1px]" style="background-color: var(--border);"></span>
+
+        <button id="btnLang" type="button" onclick="toggleLang()" class="font-medium text-muted hover:text-ink transition-colors cursor-pointer">EN</button>
 
         <!-- Theme Switcher -->
         <div class="flex items-center gap-1.5" role="group" aria-label="Alternar tema">
@@ -105,12 +110,13 @@
     </div>
 
     <!-- Mobile Horizontal Quick-Jump Strip -->
-    <nav aria-label="Navegação mobile" class="lg:hidden hairline-t px-4 py-2 flex items-center gap-4 overflow-x-auto no-scrollbar text-[11px]">
+    <nav aria-label="Navegação mobile" class="xl:hidden hairline-t px-4 py-2 flex items-center gap-4 overflow-x-auto no-scrollbar text-[11px]">
       <a href="#sec-overview" data-scroll-nav="sec-overview" class="scroll-nav-link text-muted shrink-0">00 Visão Geral</a>
-      <a href="#sec-cases" data-scroll-nav="sec-cases" class="scroll-nav-link text-muted shrink-0">01 Cases</a>
-      <a href="#sec-experience" data-scroll-nav="sec-experience" class="scroll-nav-link text-muted shrink-0">02 Trajetória</a>
-      <a href="#sec-education" data-scroll-nav="sec-education" class="scroll-nav-link text-muted shrink-0">03 Base ADS</a>
-      <a href="#sec-contact" data-scroll-nav="sec-contact" class="scroll-nav-link text-muted shrink-0">04 Contato</a>
+      <a href="#sec-about" data-scroll-nav="sec-about" class="scroll-nav-link text-muted shrink-0">01 Sobre</a>
+      <a href="#sec-cases" data-scroll-nav="sec-cases" class="scroll-nav-link text-muted shrink-0">02 Cases</a>
+      <a href="#sec-experience" data-scroll-nav="sec-experience" class="scroll-nav-link text-muted shrink-0">03 Trajetória</a>
+      <a href="#sec-education" data-scroll-nav="sec-education" class="scroll-nav-link text-muted shrink-0">04 Base ADS</a>
+      <a href="#sec-contact" data-scroll-nav="sec-contact" class="scroll-nav-link text-muted shrink-0">05 Contato</a>
     </nav>
 
     <!-- Vivid Crimson Reading Progress Indicator -->
@@ -228,13 +234,39 @@
       </div>
     </section>
 
+    <!-- SEÇÃO 01 — SOBRE MIM -->
+    <section id="sec-about" class="reveal-block grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 pt-10 hairline-t">
+      <div class="lg:col-span-4">
+        <p class="font-mono-tech text-xs uppercase tracking-[0.14em] text-crimson font-medium">01 — Sobre mim</p>
+        <h2 class="font-display text-2xl sm:text-3xl font-light tracking-[-0.015em] text-ink mt-2">De operações financeiras para a tecnologia</h2>
+      </div>
+
+      <div class="lg:col-span-8">
+        <div class="space-y-4 text-sm sm:text-base text-muted leading-relaxed max-w-2xl">
+          <p>Sou o Gabriel, de Sorocaba, SP. Passei 4 anos na Afinz, primeiro como assistente administrativo e depois como analista de implantação, lidando com dados, crédito e sistemas financeiros.</p>
+          <p>No dia a dia, automatizei rotinas em Excel, criei dashboards em Power BI e trabalhei em um projeto de IA para o onboarding de parceiros. Agora quero fazer da tecnologia a minha área.</p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 mt-8 pt-6 hairline-t">
+          <div>
+            <h3 class="font-mono-tech text-[11px] uppercase tracking-wider text-crimson font-medium">Estudando agora</h3>
+            <p class="text-sm text-muted mt-2 leading-relaxed">Análise e Desenvolvimento de Sistemas, com estudo intensivo de programação e IA em dezembro de 2026.</p>
+          </div>
+          <div>
+            <h3 class="font-mono-tech text-[11px] uppercase tracking-wider text-slate-accent font-medium">O que procuro</h3>
+            <p class="text-sm text-muted mt-2 leading-relaxed">Estágio em desenvolvimento de sistemas, dados ou automação: presencial em Sorocaba, híbrido ou remoto.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- -----------------------------------------------------------------------
          SECTION 01 — CASES & PROJETOS (PROBLEMA -> DECISÃO -> IMPACTO)
          ----------------------------------------------------------------------- -->
     <section id="sec-cases" class="reveal-block grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 pt-10 hairline-t">
       <div class="lg:col-span-4">
         <p class="font-mono-tech text-xs uppercase tracking-[0.14em] text-crimson font-medium">
-          01 — Cases & Projetos
+          02 — Cases & Projetos
         </p>
         <h2 class="font-display text-2xl sm:text-3xl font-light tracking-[-0.015em] text-ink mt-2">
           Problema → Decisão Técnica → Impacto
@@ -260,7 +292,7 @@
     <section id="sec-experience" class="reveal-block grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 pt-10 hairline-t">
       <div class="lg:col-span-4">
         <p class="font-mono-tech text-xs uppercase tracking-[0.14em] text-crimson font-medium">
-          02 — Trajetória Profissional
+          03 — Trajetória Profissional
         </p>
         <h2 class="font-display text-2xl sm:text-3xl font-light tracking-[-0.015em] text-ink mt-2">
           4 anos resolvendo gargalos de dados, crédito e sistemas
@@ -336,7 +368,7 @@
     <section id="sec-education" class="reveal-block grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 pt-10 hairline-t">
       <div class="lg:col-span-4">
         <p class="font-mono-tech text-xs uppercase tracking-[0.14em] text-crimson font-medium">
-          03 — Base ADS & Formação
+          04 — Base ADS & Formação
         </p>
         <h2 class="font-display text-2xl sm:text-3xl font-light tracking-[-0.015em] text-ink mt-2">
           Fundamentos de Computação & Formação Acadêmica
@@ -357,7 +389,7 @@
     <section id="sec-contact" class="reveal-block grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 pt-10 hairline-t">
       <div class="lg:col-span-4">
         <p class="font-mono-tech text-xs uppercase tracking-[0.14em] text-crimson font-medium">
-          04 — Contato Direto
+          05 — Contato Direto
         </p>
         <h2 class="font-display text-2xl sm:text-3xl font-light tracking-[-0.015em] text-ink mt-2">
           Vamos conversar?
@@ -539,6 +571,7 @@
     </div>
   </section>
 
+  <script src="js/i18n.js"></script>
   <script src="js/theme.js"></script>
   <script src="js/sound.js"></script>
   <script src="js/hero.js"></script>

@@ -263,7 +263,7 @@ const tearHeroEngine = (() => {
     // Eyebrow tag
     ctx.fillStyle = 'rgba(250, 248, 243, 0.8)';
     ctx.font = `500 ${isMobile ? 9.5 : 11.5}px "JetBrains Mono", monospace`;
-    ctx.fillText('SISTEMAS  •  DADOS  •  AUTOMAÇÃO', cx, cy - (isMobile ? 38 : 54));
+    ctx.fillText(t('SISTEMAS  •  DADOS  •  AUTOMAÇÃO'), cx, cy - (isMobile ? 38 : 54));
 
     // Main Hero Name inside the Crimson Tear (Syne)
     const nameSize = isMobile ? 33 : Math.min(68, width * 0.052);
@@ -274,7 +274,7 @@ const tearHeroEngine = (() => {
     // Subtitle
     ctx.fillStyle = 'rgba(250, 248, 243, 0.88)';
     ctx.font = `400 ${isMobile ? Math.min(13, width * 0.036) : 17}px Inter, sans-serif`;
-    ctx.fillText('Estudante de Análise e Desenvolvimento de Sistemas', cx, cy + (isMobile ? 36 : 54));
+    ctx.fillText(t('Estudante de Análise e Desenvolvimento de Sistemas'), cx, cy + (isMobile ? 36 : 54));
     ctx.restore();
 
     // Compute upper & lower torn edge coordinates

@@ -16,7 +16,7 @@
   --header-h: 76px;
 }
 
-@media (min-width: 1024px) {
+@media (min-width: 1280px) {
   :root {
     --header-h: 45px;
   }

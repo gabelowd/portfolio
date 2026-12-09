@@ -80,6 +80,51 @@ function renderAutomationDiagram() {
 // -------------------------------------------------------------------------
 // STRUCTURED PORTFOLIO DATA (PROBLEMA -> DECISÃO TÉCNICA -> IMPACTO)
 // -------------------------------------------------------------------------
+// Ilustrações recriadas com dados fictícios (não são telas reais)
+function renderIllustration(id) {
+  const box = (title, inner) => `
+    <figure class="pt-5 hairline-t">
+      <figcaption class="text-xs uppercase tracking-[0.14em] text-crimson font-medium mb-3">${title}</figcaption>
+      <div class="p-4 hairline-all" style="background-color: var(--bg);">${inner}</div>
+      <p class="text-[11px] text-muted mt-2">Ilustração com dados fictícios. Não é uma tela real da empresa.</p>
+    </figure>`;
+
+  if (id === 'automacao-ia-parceiros') {
+    const msg = (text, mine) => `
+      <div class="flex ${mine ? 'justify-end' : 'justify-start'}">
+        <p class="text-xs px-3 py-2 hairline-all text-ink" style="max-width: 82%; border-radius: 10px; background-color: ${mine ? 'var(--slate-soft)' : 'var(--accent-soft)'};">${text}</p>
+      </div>`;
+    return box('Exemplo do atendimento automatizado', `<div class="space-y-2">
+      ${msg('Olá! Sou o assistente de treinamento. Como posso ajudar?')}
+      ${msg('Preciso do treinamento da plataforma.', true)}
+      ${msg('Aqui está o vídeo do seu módulo: [link de exemplo]')}
+      ${msg('Meu acesso aparece bloqueado.', true)}
+      ${msg('Vou direcionar você para um analista.')}
+    </div>`);
+  }
+
+  if (id === 'pipeline-dados-eficiencia') {
+    const kpi = (label, value) => `
+      <div class="p-3 hairline-all">
+        <p class="text-[11px] text-muted">${label}</p>
+        <p class="font-display text-lg font-medium text-ink mt-1">${value}</p>
+      </div>`;
+    const bars = [52, 61, 58, 70, 76, 88];
+    const months = ['Jan', 'Fev', 'Mar', 'Abr', 'Mai', 'Jun'];
+    return box('Exemplo de painel de indicadores', `
+      <div class="grid grid-cols-3 gap-2">
+        ${kpi('Propostas', '1.240')}${kpi('Aprovação', '64%')}${kpi('Inadimplência', '3,8%')}
+      </div>
+      <p class="text-[11px] text-muted mt-4 mb-2">Contratos por mês</p>
+      <svg viewBox="0 0 300 110" class="w-full h-auto block" role="img" aria-label="Gráfico de barras de exemplo">
+        ${bars.map((v, i) => `
+          <rect x="${i * 50 + 10}" y="${92 - v}" width="30" height="${v}" fill="var(--accent)" opacity="${i === bars.length - 1 ? 1 : 0.45}"/>
+          <text x="${i * 50 + 25}" y="106" text-anchor="middle" font-size="9" fill="var(--muted)">${months[i]}</text>`).join('')}
+      </svg>`);
+  }
+  return '';
+}
+
 const casesData = [
   {
     id: 'automacao-ia-parceiros',

@@ -258,6 +258,7 @@ function openCaseDrawer(caseId) {
     </div>
 
     ${item.hasDiagram ? renderAutomationDiagram() : ''}
+    ${renderIllustration(item.id)}
 
     <div class="space-y-5 pt-5 hairline-t text-sm leading-relaxed">
       <div>
