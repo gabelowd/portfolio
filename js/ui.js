@@ -1,6 +1,6 @@
 let activeSubjectIdx = 0;
 let activeCaseFilter = 'Todos';
-const caseFilterOptions = ['Todos', 'IA & Automação', 'SQL', 'Power BI', 'JavaScript'];
+const caseFilterOptions = ['Todos', 'IA & Automação', 'Power BI', 'JavaScript'];
 
 function filterCases(tag) {
   activeCaseFilter = tag;
@@ -75,7 +75,7 @@ function renderEducationSection() {
     <div class="pt-5 hairline-t">
       <div class="flex items-center justify-between mb-3">
         <span class="font-mono-tech text-xs uppercase tracking-[0.12em] text-crimson font-medium">
-          1º Ano de ADS — Disciplinas & Aplicação Prática
+          1º Ano de ADS — O que estou estudando
         </span>
         <span class="font-mono-tech text-xs text-slate-accent">0${activeSubjectIdx + 1} / 0${adsFoundations.length}</span>
       </div>
@@ -117,7 +117,7 @@ function renderEducationSection() {
               <span class="font-display text-sm font-medium text-ink">Análise e Desenvolvimento de Sistemas</span>
               <span class="font-mono-tech text-xs text-crimson font-medium shrink-0">2026 – 2028</span>
             </div>
-            <p class="text-xs text-muted mt-0.5">Início em 2026 • Base em Algoritmos, SQL, POO e Engenharia de Software</p>
+            <p class="text-xs text-muted mt-0.5">Início em 2026 • Estudando algoritmos, banco de dados, POO e engenharia de software</p>
           </div>
 
           <div>
