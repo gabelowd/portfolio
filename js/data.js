@@ -86,7 +86,7 @@ function renderIllustration(id) {
     <figure class="pt-5 hairline-t">
       <figcaption class="text-xs uppercase tracking-[0.14em] text-crimson font-medium mb-3">${title}</figcaption>
       <div class="p-4 hairline-all" style="background-color: var(--bg);">${inner}</div>
-      <p class="text-[11px] text-muted mt-2">Ilustração com dados fictícios. Não é uma tela real da empresa.</p>
+      <p class="text-[12px] text-muted mt-2">Ilustração com dados fictícios. Não é uma tela real da empresa.</p>
     </figure>`;
 
   if (id === 'automacao-ia-parceiros') {
@@ -106,7 +106,7 @@ function renderIllustration(id) {
   if (id === 'pipeline-dados-eficiencia') {
     const kpi = (label, value) => `
       <div class="p-3 hairline-all">
-        <p class="text-[11px] text-muted">${label}</p>
+        <p class="text-[12px] text-muted">${label}</p>
         <p class="font-display text-lg font-medium text-ink mt-1">${value}</p>
       </div>`;
     const bars = [52, 61, 58, 70, 76, 88];
@@ -115,7 +115,7 @@ function renderIllustration(id) {
       <div class="grid grid-cols-3 gap-2">
         ${kpi('Propostas', '1.240')}${kpi('Aprovação', '64%')}${kpi('Inadimplência', '3,8%')}
       </div>
-      <p class="text-[11px] text-muted mt-4 mb-2">Contratos por mês</p>
+      <p class="text-[12px] text-muted mt-4 mb-2">Contratos por mês</p>
       <svg viewBox="0 0 300 110" class="w-full h-auto block" role="img" aria-label="Gráfico de barras de exemplo">
         ${bars.map((v, i) => `
           <rect x="${i * 50 + 10}" y="${92 - v}" width="30" height="${v}" fill="var(--accent)" opacity="${i === bars.length - 1 ? 1 : 0.45}"/>

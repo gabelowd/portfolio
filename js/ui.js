@@ -16,7 +16,7 @@ function renderCasesList() {
         <button
           onclick="filterCases('${tag}')"
           aria-pressed="${isActive}"
-          class="no-halo font-mono-tech text-[11px] px-2.5 py-1 transition-colors cursor-pointer hairline-all ${isActive ? 'font-medium text-ink' : 'text-muted hover:text-ink'}"
+          class="no-halo font-mono-tech text-[12px] px-2.5 py-1 transition-colors cursor-pointer hairline-all ${isActive ? 'font-medium text-ink' : 'text-muted hover:text-ink'}"
           style="${isActive ? 'background-color: var(--accent-soft); border-color: var(--accent);' : ''}"
         >
           ${tag}
@@ -38,8 +38,8 @@ function renderCasesList() {
       class="case-row py-6 cursor-pointer group"
     >
       <div class="flex items-baseline justify-between gap-4 text-xs text-muted">
-        <span class="font-mono-tech text-[11px] text-crimson font-medium">${item.num} • ${item.category}</span>
-        <span class="font-mono-tech text-[11px] text-slate-accent shrink-0">${item.period}</span>
+        <span class="font-mono-tech text-[12px] text-crimson font-medium">${item.num} • ${item.category}</span>
+        <span class="font-mono-tech text-[12px] text-slate-accent shrink-0">${item.period}</span>
       </div>
 
       <div class="flex items-start justify-between gap-4 mt-1.5">
@@ -57,7 +57,7 @@ function renderCasesList() {
 
       <div class="flex flex-wrap gap-2 mt-3.5">
         ${item.stack.map(tech => `
-          <span class="no-halo font-mono-tech text-[11px] text-slate-accent px-2 py-0.5 hairline-all">
+          <span class="no-halo font-mono-tech text-[12px] text-slate-accent px-2 py-0.5 hairline-all">
             ${tech}
           </span>
         `).join('')}
@@ -98,7 +98,7 @@ function renderEducationSection() {
       <div class="p-4 hairline-all" style="background-color: var(--accent-soft);">
         <div class="flex items-center justify-between">
           <span class="font-display text-sm font-medium text-ink">${selected.title}</span>
-          <span class="no-halo font-mono-tech text-[11px] text-slate-accent font-medium">${selected.tag}</span>
+          <span class="no-halo font-mono-tech text-[12px] text-slate-accent font-medium">${selected.tag}</span>
         </div>
         <p class="text-sm text-muted leading-relaxed mt-2">
           ${selected.summary}
@@ -137,15 +137,15 @@ function renderEducationSection() {
         <ul class="space-y-2.5 text-xs">
           <li class="flex justify-between gap-2 pb-2 hairline-b">
             <span class="text-ink font-medium">Introdução a Machine Learning com Python</span>
-            <span class="font-mono-tech text-[11px] text-crimson font-medium shrink-0">MBA USP/Esalq • mar/2026</span>
+            <span class="font-mono-tech text-[12px] text-crimson font-medium shrink-0">MBA USP/Esalq • mar/2026</span>
           </li>
           <li class="flex justify-between gap-2 pb-2 hairline-b">
             <span class="text-ink">Excel Avançado</span>
-            <span class="font-mono-tech text-[11px] text-slate-accent shrink-0">Alura • 2022</span>
+            <span class="font-mono-tech text-[12px] text-slate-accent shrink-0">Alura • 2022</span>
           </li>
           <li class="flex justify-between gap-2 pb-2 hairline-b">
             <span class="text-ink">Introdução à Administração</span>
-            <span class="font-mono-tech text-[11px] text-slate-accent shrink-0">Fundação Bradesco • 2020</span>
+            <span class="font-mono-tech text-[12px] text-slate-accent shrink-0">Fundação Bradesco • 2020</span>
           </li>
           <li class="pt-0.5 text-muted">
             <strong class="font-medium text-ink">Idiomas:</strong> Português (Nativo) • Inglês (Fluente) • Espanhol (Intermediário)
