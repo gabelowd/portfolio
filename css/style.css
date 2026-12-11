@@ -8,6 +8,7 @@
   --muted: #62605B;
   --border: rgba(26, 25, 24, 0.14);
   --accent: #A82026;
+  --accent-solid: #A82026;
   --accent-soft: rgba(168, 32, 38, 0.055);
   --progress-red: #C81D25;
   --slate: #23486A;
@@ -28,8 +29,9 @@ html.dark {
   --ink: #E6E4DF;
   --muted: #8E9094;
   --border: rgba(230, 228, 223, 0.13);
-  --accent: #D63B42;
-  --accent-soft: rgba(214, 59, 66, 0.08);
+  --accent: #EC636A;
+  --accent-solid: #C0303A;
+  --accent-soft: rgba(236, 99, 106, 0.09);
   --progress-red: #E63940;
   --slate: #7FA6C9;
   --slate-soft: rgba(127, 166, 201, 0.09);
@@ -256,3 +258,19 @@ body {
   .status-dot, .float-down { animation: none; }
 }
 @media print { .skip-link { display: none !important; } }
+
+/* Áreas de toque de pelo menos 44px em telas de toque (aumenta só a área clicável) */
+@media (pointer: coarse) {
+  #topUtilityBar a, #topUtilityBar button,
+  #tearHeroSection a, #tearHeroSection button,
+  #editorialMain button, #sec-overview a, #sec-contact a,
+  footer button, footer a {
+    padding-block: 12px;
+    min-width: 44px;
+    text-align: center;
+  }
+  #topUtilityBar > div { padding-top: 0; padding-bottom: 0; }
+  #topUtilityBar nav a { padding-inline: 10px; padding-block: 14px; }
+  :root { --header-h: 96px; }
+  #editorialMain article button { text-align: left; }
+}
